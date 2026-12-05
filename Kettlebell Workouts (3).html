@@ -1,0 +1,1956 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IktCIFVMVFJBIj4KICA8dGl0bGU+S0IgVUxUUkE8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjQiIGZpbGw9IiMwZjE0MTkiLz4KICA8cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMTIyIiBoZWlnaHQ9IjEyMiIgcng9IjIxIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNjdlMjIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik00MCA0NiBDNDAgMjEsIDg4IDIxLCA4OCA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTY3ZTIyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjkiIHI9IjI5IiBmaWxsPSIjZTY3ZTIyIi8+CiAgPHRleHQgeD0iNjQiIHk9Ijc4IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBmMTQxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+S0I8L3RleHQ+CiAgPHRleHQgeD0iNjUiIHk9IjExMyIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNlY2YwZjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIyLjUiPlVMVFJBPC90ZXh0Pgo8L3N2Zz4K" />
+    <title>Kettlebell Workouts</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+      :root {
+        --bg: #0f1419;
+        --card: #1a2332;
+        --accent: #e67e22;
+        --accent-dark: #d35400;
+        --accent2: #3498db;
+        --accent2-dark: #2980b9;
+        --text: #ecf0f1;
+        --muted: #95a5a6;
+        --success: #27ae60;
+        --danger: #e74c3c;
+        --danger-dark: #c0392b;
+        --gold: #f1c40f;
+        --border: #2c3e50;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        min-height: 100vh;
+        padding: 1rem;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), label.btn { min-height: 2.25rem; }
+      .container { max-width: 960px; margin: 0 auto; }
+
+      /* ===== Top navigation ===== */
+      .main-nav {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.25rem;
+        position: sticky;
+        top: 0.5rem;
+        z-index: 50;
+        background: rgba(15, 20, 25, 0.92);
+        padding: 0.5rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        backdrop-filter: blur(6px);
+      }
+      .nav-btn {
+        flex: 1 1 40%;
+        padding: 0.7rem 0.6rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      @media (min-width: 640px) { .nav-btn { flex: 1; } }
+      .nav-btn:hover { border-color: var(--accent); }
+      .nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+      a.nav-ext {
+        flex: 1 1 40%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 0.6rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      @media (min-width: 640px) { a.nav-ext { flex: 1; } }
+      a.nav-ext:hover { border-color: var(--accent); }
+      .nav-note { color: var(--muted); font-size: 0.88rem; margin: -0.6rem 0.25rem 1.25rem; }
+      .nav-note strong { color: var(--text); }
+      .view { display: none; }
+      .view.active { display: block; }
+
+      /* ===== Jim's logbook app (kept in his theme & wording) ===== */
+      .app-header {
+        text-align: center;
+        padding: 1rem 0 1rem;
+        border-bottom: 2px solid var(--accent);
+        margin-bottom: 1.5rem;
+      }
+      .app-header h1 { font-size: 1.8rem; color: var(--accent); letter-spacing: -0.5px; }
+      .app-header p { color: var(--muted); font-size: 0.95rem; margin-top: 0.3rem; }
+      .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+      .tab-btn {
+        flex: 1 1 40%;
+        min-width: 120px;
+        padding: 0.75rem 1rem;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+      @media (min-width: 640px) { .tab-btn { flex: 1; } }
+      .tab-btn:hover { border-color: var(--accent); }
+      .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .panel { display: none; }
+      .panel.active { display: block; }
+      .card {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+        border: 1px solid var(--border);
+      }
+      .card h2 { font-size: 1.2rem; margin-bottom: 1rem; color: var(--accent); }
+      .card h3 { font-size: 1.05rem; margin: 1.1rem 0 0.5rem; color: var(--text); }
+      .card p { margin-bottom: 0.75rem; }
+      .card ul { margin: 0 0 0.75rem 1.25rem; }
+      .card li { margin-bottom: 0.35rem; }
+      label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
+      input, select, textarea {
+        width: 100%;
+        padding: 0.65rem 0.8rem;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        font-family: inherit;
+      }
+      input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+      .weight-btns { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+      .weight-btn {
+        flex: 1 1 28%;
+        padding: 0.7rem 0.4rem;
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .weight-btn:hover { border-color: var(--accent2); }
+      .weight-btn.selected { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.75rem 1.25rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+      }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-dark); }
+      .btn-secondary { background: var(--accent2); color: #fff; }
+      .btn-secondary:hover { background: var(--accent2-dark); }
+      .btn-danger { background: var(--danger); color: #fff; }
+      .btn-danger:hover { background: var(--danger-dark); }
+      .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+      .btn-ghost:hover { border-color: var(--accent); }
+      .btn-group { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      th, td { padding: 0.7rem 0.5rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+      tbody tr:hover td { background: rgba(230, 126, 34, 0.08); }
+      .volume { color: var(--success); font-weight: 600; }
+      .cals { color: var(--gold); font-weight: 600; }
+      .actions { white-space: nowrap; }
+      .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.8rem; border-radius: 6px; min-height: 2rem; }
+      .empty { text-align: center; padding: 2rem; color: var(--muted); }
+      .chart-container { position: relative; height: 280px; margin-top: 1rem; }
+      .filters { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: end; }
+      .filters > div { flex: 1; min-width: 140px; }
+      .filters label { margin-bottom: 0.25rem; }
+      .filters select, .filters input { margin-bottom: 0; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+      .stat { background: var(--bg); border-radius: 8px; padding: 0.9rem; text-align: center; border: 1px solid var(--border); }
+      .stat .value { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+      .stat .label { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+      .stat.cals-stat .value { color: var(--gold); }
+      .toast {
+        position: fixed; bottom: 1.5rem; left: 50%;
+        transform: translateX(-50%);
+        background: var(--success); color: #fff;
+        padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600;
+        opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        z-index: 200; max-width: 90%; text-align: center;
+      }
+      .toast.show { opacity: 1; }
+      .toast.error { background: var(--danger); }
+      .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+      .session-cals {
+        background: rgba(241, 196, 15, 0.12);
+        border: 1px solid var(--gold);
+        border-radius: 8px;
+        padding: 0.9rem 1rem;
+        margin-top: 1rem;
+        text-align: center;
+        font-size: 1.05rem;
+      }
+      .session-cals strong { color: var(--gold); font-size: 1.3rem; }
+      .muted { color: var(--muted); }
+      .small { font-size: 0.88rem; }
+
+      /* Rest timer */
+      .timer-display {
+        font-size: 3rem; font-weight: 800; text-align: center;
+        font-variant-numeric: tabular-nums; letter-spacing: 1px;
+        color: var(--text); margin: 0.25rem 0 0.75rem;
+      }
+      .timer-display.done { color: var(--success); }
+      .timer-presets { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+      .timer-presets .weight-btn { flex: 1 1 16%; }
+      .timer-presets .weight-btn.selected { background: var(--accent); border-color: var(--accent); }
+      .timer-bar { height: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 1rem; }
+      .timer-bar > div { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s linear; }
+
+      /* Logbook table: stacked cards on phones, no sideways scroll */
+      @media (max-width: 640px) {
+        .log-table thead { display: none; }
+        .log-table, .log-table tbody, .log-table tr, .log-table td { display: block; width: 100%; }
+        .log-table tr { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.75rem; padding: 0.5rem 0.75rem; background: var(--bg); }
+        .log-table td { border-bottom: none; padding: 0.22rem 0; display: flex; justify-content: space-between; gap: 1rem; }
+        .log-table td::before { content: attr(data-label); color: var(--muted); font-size: 0.78rem; text-transform: uppercase; font-weight: 600; padding-top: 0.15rem; }
+        .log-table td.notes-cell { white-space: normal !important; max-width: none !important; }
+        .log-table td.actions { justify-content: flex-end; }
+        .log-table td.actions::before { content: ''; }
+      }
+
+      /* ===== Exercise Library ===== */
+      .lib-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+      @media (min-width: 640px) { .lib-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1024px) { .lib-grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .lib-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; }
+      .lib-card h3 { color: var(--text); font-size: 1.08rem; margin-bottom: 0.15rem; }
+      .lib-cat { color: var(--accent); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.55rem; }
+      .lib-card p { font-size: 0.93rem; margin-bottom: 0.6rem; }
+      .lib-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+      .lib-meta strong { color: var(--text); }
+      .lib-stats { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.55rem; margin-top: auto; margin-bottom: 0.8rem; }
+      .lib-stats strong { color: var(--accent); }
+      .lib-card .btn { align-self: flex-start; }
+
+      /* ===== Analysis & Plan ===== */
+      .live-line { font-size: 0.88rem; color: var(--gold); border: 1px solid var(--gold); background: rgba(241, 196, 15, 0.08); border-radius: 8px; padding: 0.55rem 0.8rem; margin-bottom: 1rem; }
+      .finding { border-left: 3px solid var(--accent); padding: 0.15rem 0 0.15rem 0.9rem; margin-bottom: 1rem; }
+      .finding.watch { border-left-color: var(--gold); }
+      .finding h3 { margin: 0 0 0.25rem; font-size: 1.02rem; }
+      .finding p { margin: 0; color: var(--text); }
+      .plan-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+      @media (min-width: 700px) { .plan-grid { grid-template-columns: 1fr 1fr; } }
+      .day-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+      .day-card h3 { color: var(--accent); margin-bottom: 0.6rem; font-size: 1.1rem; }
+      .day-card ul { margin-left: 1.25rem; margin-bottom: 0.5rem; }
+      .day-card li { margin-bottom: 0.3rem; }
+      .week-table td:first-child { font-weight: 700; color: var(--accent); white-space: nowrap; }
+      a.inline-link { color: var(--accent2); }
+
+      /* ===== Modal (in-page confirm, replaces confirm()) ===== */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+        display: none; align-items: center; justify-content: center;
+        z-index: 300; padding: 1rem;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; max-width: 420px; width: 100%; }
+      .modal-box h3 { color: var(--accent); margin-bottom: 0.6rem; }
+      .modal-box p { margin-bottom: 1.25rem; white-space: pre-line; }
+      .modal-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: flex-end; }
+
+      footer { text-align: center; padding: 1.5rem 0; color: var(--muted); font-size: 0.8rem; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+
+      <nav class="main-nav" aria-label="Sections">
+        <button class="nav-btn active" data-view="tracker">Tracker</button>
+        <button class="nav-btn" data-view="library">Exercise Library</button>
+        <button class="nav-btn" data-view="analysis">Your Analysis</button>
+        <button class="nav-btn" data-view="plan">Your Plan</button>
+        <a class="nav-ext" href="https://rambleon700.github.io/kettlebell/" target="_blank" rel="noopener">Iron &amp; Bell ↗</a>
+      </nav>
+      <p class="nav-note"><strong>Iron &amp; Bell</strong> is Jim’s 18&nbsp;kg program — exercise guides with form cues, a weekly plan, its own log book and stats. Its log book is separate from this space’s tracker: sessions logged there don’t appear here, and sessions logged here don’t appear there.</p>
+
+      <!-- ================= TRACKER (Jim's logbook app) ================= -->
+      <section id="view-tracker" class="view active">
+        <div class="app-header">
+          <h1>🏋️ Kettlebell Logbook</h1>
+          <p>12 kg &amp; 18 kg • Track sets, reps, volume &amp; calories</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="log">Log Workout</button>
+          <button class="tab-btn" data-tab="history">Logbook</button>
+          <button class="tab-btn" data-tab="graphs">Graphs</button>
+          <button class="tab-btn" data-tab="data">Export / Import</button>
+        </div>
+
+        <!-- LOG WORKOUT -->
+        <div id="log" class="panel active">
+          <div class="card">
+            <h2>👤 Your Profile (for calorie estimates)</h2>
+            <div class="profile-grid">
+              <div>
+                <label for="userAge">Age</label>
+                <input type="number" id="userAge" min="15" max="100" value="64">
+              </div>
+              <div>
+                <label for="userHeight">Height (cm)</label>
+                <input type="number" id="userHeight" min="100" max="250" value="178">
+              </div>
+              <div>
+                <label for="userWeight">Weight (kg)</label>
+                <input type="number" id="userWeight" min="30" max="250" step="0.1" value="88.1">
+              </div>
+            </div>
+            <p class="muted small" style="margin-bottom:0;">Calories are estimates based on reps, kettlebell weight and your body weight. Pace &amp; form also matter.</p>
+          </div>
+
+          <div class="card">
+            <h2>➕ Add Entry</h2>
+            <form id="entryForm">
+              <div class="row">
+                <div>
+                  <label for="date">Date</label>
+                  <input type="date" id="date" required>
+                </div>
+                <div>
+                  <label for="exercise">Exercise</label>
+                  <select id="exercise" required>
+                    <option value="">Select exercise…</option>
+                    <optgroup label="Swings">
+                      <option>Kettlebell Swing</option>
+                      <option>Two-Handed Swings</option>
+                      <option>One-Arm Swings</option>
+                      <option>American Swings</option>
+                    </optgroup>
+                    <optgroup label="Presses &amp; Cleans">
+                      <option>Shoulder Press</option>
+                      <option>KB Press Ups</option>
+                      <option>Sitting Shoulder Press</option>
+                      <option>Overhead Press</option>
+                      <option>Forward Press</option>
+                      <option>Front Raise</option>
+                      <option>Sitting Forward Press</option>
+                      <option>Clean</option>
+                      <option>Clean &amp; Press</option>
+                      <option>Snatch</option>
+                    </optgroup>
+                    <optgroup label="Squats &amp; Deadlift">
+                      <option>Goblet Squats</option>
+                      <option>Wall Sit</option>
+                      <option>Suitcase Deadlift</option>
+                      <option>Deadlift</option>
+                      <option>Squat Straighten Hamstrings Squat Stand Up</option>
+                      <option>Squat to Woodchop</option>
+                      <option>Bend Over Single Arm Drop Row</option>
+                    </optgroup>
+                    <optgroup label="Core &amp; Rotation">
+                      <option>Unilateral Front Squat</option>
+                      <option>Double Rack Carry</option>
+                      <option>Sitting Z Press</option>
+                      <option>Sitting Overhead Twist Trident</option>
+                      <option>Double Arm Shoulder Press</option>
+                      <option>Single Arm Shoulder Press</option>
+                      <option>Overhead Goblet Press</option>
+                      <option>Twist on Knees</option>
+                      <option>Half Knee Woodchop</option>
+                      <option>Uppercut</option>
+                      <option>Russian Twists</option>
+                      <option>Standing Twist</option>
+                      <option>Rotation(Hip to Op Shoulder)</option>
+                      <option>Gorilla Row</option>
+                      <option>Overhead Woodchoppers</option>
+                      <option>Overshoulder Woodchoppers</option>
+                      <option>Sword Chop(Hold Handle)</option>
+                    </optgroup>
+                    <optgroup label="Other">
+                      <option>Halo</option>
+                      <option>Z Halo</option>
+                      <option>Sitting Halo</option>
+                      <option>Upright Row</option>
+                      <option>Bicep Curls</option>
+                      <option>Sitting Bicep Curls</option>
+                      <option>Reverse Bicep Curls</option>
+                      <option>Tricep Overhead</option>
+                      <option>Sitting Woodchop</option>
+                      <option>Single-Arm Row</option>
+                      <option>Double Arm Row</option>
+                      <option>Windmill</option>
+                      <option>Figure-8</option>
+                      <option>Around the World</option>
+                      <option>Farmers Carry</option>
+                      <option>Romanian Deadlift</option>
+                      <option>Single Leg RDL</option>
+                      <option>Curl to Press to Tricep Extension</option>
+                      <option>Half Crush Grip Goblet Press</option>
+                      <option>Standing Front Overhead</option>
+                      <option>Other</option>
+                    </optgroup>
+                    <optgroup label="From your log" id="logOnlyGroup"></optgroup>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row">
+                <div>
+                  <label for="startTime">Session start time</label>
+                  <input type="time" id="startTime">
+                </div>
+                <div>
+                  <label for="finishTime">Session stop time</label>
+                  <input type="time" id="finishTime">
+                </div>
+              </div>
+              <p class="muted small" id="sessionDuration" style="margin:-0.25rem 0 1rem;">Enter the start and stop times — the session length is worked out from the difference between them. Times are saved for the date above and used by the Health Connect export.</p>
+
+              <label>Weight (kg)</label>
+              <div class="weight-btns">
+                <button type="button" class="weight-btn" data-weight="8">8 kg</button>
+                <button type="button" class="weight-btn" data-weight="12">12 kg</button>
+                <button type="button" class="weight-btn" data-weight="14">14 kg</button>
+                <button type="button" class="weight-btn" data-weight="16">16 kg</button>
+                <button type="button" class="weight-btn" data-weight="18">18 kg</button>
+                <button type="button" class="weight-btn" data-weight="custom">Custom</button>
+              </div>
+              <input type="number" id="weight" min="1" max="100" step="0.5" placeholder="Enter weight in kg" required style="display:none;">
+
+              <div class="row">
+                <div>
+                  <label for="sets">Sets</label>
+                  <input type="number" id="sets" min="1" max="50" value="5" required>
+                </div>
+                <div>
+                  <label for="reps">Reps (per set)</label>
+                  <input type="number" id="reps" min="1" max="200" value="15" required>
+                </div>
+              </div>
+
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" rows="2" placeholder="e.g. left arm only, felt strong…"></textarea>
+
+              <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Save Entry</button>
+                <button type="reset" class="btn btn-ghost">Clear</button>
+              </div>
+            </form>
+
+            <div id="sessionCals" class="session-cals" style="display:none;">
+              Today’s estimated calories from logged exercises: <strong id="sessionCalsValue">0</strong> kcal
+              <div id="sessionTimeLine" class="small" style="margin-top:0.25rem;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>⏱ Rest Timer</h2>
+            <div class="timer-display" id="timerDisplay">1:00</div>
+            <div class="timer-bar"><div id="timerBarFill"></div></div>
+            <div class="timer-presets" role="group" aria-label="Rest length">
+              <button type="button" class="weight-btn" data-secs="30">30s</button>
+              <button type="button" class="weight-btn selected" data-secs="60">60s</button>
+              <button type="button" class="weight-btn" data-secs="90">90s</button>
+              <button type="button" class="weight-btn" data-secs="120">2:00</button>
+              <button type="button" class="weight-btn" data-secs="180">3:00</button>
+            </div>
+            <div class="btn-group" style="justify-content:center;">
+              <button type="button" class="btn btn-primary" id="timerStartBtn">Start</button>
+              <button type="button" class="btn btn-ghost" id="timerResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- HISTORY / LOGBOOK -->
+        <div id="history" class="panel">
+          <div class="card">
+            <h2>📖 Logbook</h2>
+            <div class="stats" id="historyStats"></div>
+            <div class="filters">
+              <div>
+                <label for="filterExercise">Exercise</label>
+                <select id="filterExercise">
+                  <option value="">All exercises</option>
+                </select>
+              </div>
+              <div>
+                <label for="filterWeight">Weight</label>
+                <select id="filterWeight">
+                  <option value="">All weights</option>
+                </select>
+              </div>
+            </div>
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Exercise</th>
+                  <th>Weight</th>
+                  <th>Sets × Reps</th>
+                  <th>Volume</th>
+                  <th>kcal</th>
+                  <th>Notes</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="logTableBody"></tbody>
+            </table>
+            <div id="emptyHistory" class="empty" style="display:none;">No entries yet. Log your first workout!</div>
+          </div>
+        </div>
+
+        <!-- GRAPHS -->
+        <div id="graphs" class="panel">
+          <div class="card">
+            <h2>📈 Progress Graphs</h2>
+            <div class="filters">
+              <div>
+                <label for="graphExercise">Exercise</label>
+                <select id="graphExercise">
+                  <option value="">All exercises (total volume)</option>
+                </select>
+              </div>
+              <div>
+                <label for="graphMetric">Metric</label>
+                <select id="graphMetric">
+                  <option value="volume">Total Volume (kg)</option>
+                  <option value="reps">Total Reps</option>
+                  <option value="sets">Total Sets</option>
+                  <option value="calories">Estimated Calories</option>
+                </select>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="progressChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <h2>📊 Volume by Exercise</h2>
+            <div class="chart-container" id="exerciseChartWrap">
+              <canvas id="exerciseChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPORT / IMPORT -->
+        <div id="data" class="panel">
+          <div class="card">
+            <h2>💾 Data Management</h2>
+            <p class="muted" style="font-size:0.95rem;">
+              Export your logbook as a JSON file for backup, or import a previously exported file.
+            </p>
+            <p class="small" style="margin-bottom:1.25rem;">
+              Your logbook is stored in this browser only (localStorage) — nothing is uploaded or shared.
+              Use <strong>Export JSON</strong> to keep a copy or move your data to another device.
+              This page starts with your 506 entries from 12 Aug – 3 Dec 2026 already loaded.
+            </p>
+            <div class="btn-group">
+              <button class="btn btn-secondary" id="exportBtn">⬇ Export JSON</button>
+              <label class="btn btn-primary" style="cursor:pointer; color:#fff; margin-bottom:0;">
+                ⬆ Import JSON
+                <input type="file" id="importFile" accept=".json,application/json" style="display:none;">
+              </label>
+              <button class="btn btn-danger" id="clearBtn">🗑 Clear All Data</button>
+            </div>
+            <p id="dataInfo" style="margin-top:1.25rem;" class="muted small"></p>
+          </div>
+
+          <div class="card">
+            <h2>❤️ Health Connect Export</h2>
+            <p class="muted" style="font-size:0.95rem;">
+              One row per training day, ready for Health Connect on your Android phone: date, start and stop times,
+              session length, estimated calories, total volume, and the day’s exercises in the notes column.
+            </p>
+            <p class="small" style="margin-bottom:1.25rem;">
+              A web page can’t write to Health Connect directly — this CSV is the file an importer app on your phone
+              can load into Health Connect as strength-training sessions. Times come from the start and stop times
+              you set on the Log Workout tab, and the length is the difference between them. For training days
+              before Monday 7 December 2026 with no times set, each day counts as 54 minutes — your two 26-minute
+              sessions with a 2-minute gap — starting at the time of that day’s first logged entry. From
+              7 December 2026 on, the times you enter yourself are used exactly as entered.
+            </p>
+            <div class="btn-group">
+              <button class="btn btn-secondary" id="healthExportBtn">⬇ Export Health Connect CSV</button>
+            </div>
+            <p id="healthInfo" style="margin-top:1.25rem;" class="muted small"></p>
+            <div id="healthPreview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXERCISE LIBRARY ================= -->
+      <section id="view-library" class="view">
+        <div class="card">
+          <h2>Exercise Library</h2>
+          <p class="muted" style="margin-bottom:0;">All 55 exercises — the 54 from your logbook, plus the wall sit added for the warm-up — with a short how-to, the muscles each one works and a sensible starting weight. <strong style="color:var(--text);">Log this</strong> jumps straight to the Log Workout tab with the exercise selected.</p>
+        </div>
+        <div class="filters">
+          <div>
+            <label for="libSearch">Search exercises</label>
+            <input type="search" id="libSearch" placeholder="e.g. swing, row, twist…">
+          </div>
+          <div>
+            <label for="libCategory">Category</label>
+            <select id="libCategory">
+              <option value="">All categories</option>
+            </select>
+          </div>
+        </div>
+        <p class="muted small" id="libCount"></p>
+        <div class="lib-grid" id="libGrid"></div>
+        <div id="libEmpty" class="empty" style="display:none;">No exercises match that search.</div>
+      </section>
+
+      <!-- ================= YOUR ANALYSIS ================= -->
+      <section id="view-analysis" class="view">
+        <div class="card">
+          <h2 id="analysisTitle">Your Analysis</h2>
+          <p class="muted" id="analysisIntro">What your logbook says so far.</p>
+          <p class="live-line" id="analysisLiveLine">Live figures — recalculated from your logbook entries.</p>
+          <div class="stats" id="analysisStats"></div>
+          <h3>Heaviest weights — key lifts</h3>
+          <div class="stats" id="analysisLifts"></div>
+          <h3>The two numbers your plan is built on</h3>
+          <div class="stats" id="analysisFocus" style="margin-bottom:0.75rem;"></div>
+          <p class="muted small" style="margin-bottom:0;">Weekly volume grew from about 7,200 kg in your first week to around 40,000 kg in late November. The calorie total is the app’s estimate — treat it as a rough guide, not a measurement.</p>
+        </div>
+
+        <div class="card">
+          <h2>What’s working well</h2>
+          <div class="finding">
+            <h3>Consistency is the best thing in the log</h3>
+            <p>Most gaps between sessions are a single day — weekends. There’s only one real break: 10 days from 6 to 16 November. Everything else is showing up, week after week.</p>
+          </div>
+          <div class="finding">
+            <h3>A clear, deliberate progression</h3>
+            <p>You moved from 3×10 in August, to 4×12 in September, to 5×15 from October on. That’s a proper ramp, not random training.</p>
+          </div>
+          <div class="finding">
+            <h3>You’re much stronger than when you started</h3>
+            <p>Deadlift went from 18 kg to <strong>32 kg</strong> (21 October). Farmers Carry and Double Arm Row both reached <strong>34 kg</strong> (24 November), and there’s a <strong>30 kg</strong> Gorilla Row on 1 December. The Halo climbed from 12 to 16 kg too.</p>
+          </div>
+          <div class="finding">
+            <h3>Sessions are getting shorter and more focused</h3>
+            <p>8.2 exercises a session in August, down to 5.9 in November–December — more focus, less padding, and the recent days bring in fresh moves: Z Halo, Gorilla Row and Overshoulder Woodchoppers.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Where it’s stuck</h2>
+          <div class="finding watch">
+            <h3>Goblet Squats have never gone past 18 kg</h3>
+            <p>The same ceiling as your very first session on 13 August, across 28 sessions. The Clean (18 kg max, last done 29 October) and Single-Arm Row (18 kg) are in the same boat. Your back and grip handle 30 kg plus — your legs are being underworked.</p>
+          </div>
+          <div class="finding watch">
+            <h3>Lower body and hinge work is thin</h3>
+            <p>Squats, deadlifts and swings together are only about 73 of your 506 entries. The deadlift hasn’t appeared since 21 October, and swings are barely a tenth of the log — for kettlebells, the hinge is supposed to be the main event.</p>
+          </div>
+          <div class="finding watch">
+            <h3>The Halo dominates the log</h3>
+            <p>66 entries — more than any other move. It’s a warm-up and shoulder-mobility exercise; it’s doing a lot of the heavy lifting in your records while the big lifts sit still.</p>
+          </div>
+          <div class="finding watch">
+            <h3>A lot of loaded twisting</h3>
+            <p>Russian Twists, Standing Twist, Sitting Twist, Woodchoppers, Around the World — rotation shows up in nearly every session, and Around the World has some huge rep counts (1×100, 2×50). Fine if it feels good, but it’s a lot of twisting for one lower back.</p>
+          </div>
+          <div class="finding watch">
+            <h3>One odd run in the data</h3>
+            <p>26 September to 11 October holds 16 entries in a row that are all the same — Double Arm Row, 18 kg, 4×12. They’re kept in the logbook exactly as exported; whether that was a deliberate streak or the app repeating an entry, the numbers either side of it tell the real story.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= YOUR PLAN ================= -->
+      <section id="view-plan" class="view">
+        <div class="card">
+          <h2>Your Plan</h2>
+          <p style="margin-bottom:0;">Built from the analysis: keep the consistency and the progression, and fix the two gaps — the 18 kg squat ceiling and the missing hinge. Four changes, then a simple A/B week to hang them on.</p>
+        </div>
+
+        <div class="plan-grid">
+          <div class="day-card">
+            <h3>1 · Break the 18 kg goblet squat ceiling</h3>
+            <p>Your legs are the strongest under-used link in the log. Try goblet squats at <strong>20–24 kg</strong> for a few weeks — fewer reps at first (5×8) if the heavier bell needs it. If you only have the one bell to hand, the suitcase deadlift you’ve already logged is the other way to load the legs.</p>
+            <button class="btn btn-primary btn-sm" data-logthis="Goblet Squats">Log Goblet Squats</button>
+          </div>
+          <div class="day-card">
+            <h3>2 · A hinge day every week</h3>
+            <p>Swings and deadlifts, every week — not once in a while. The deadlift last appeared on 21 October; bring it back as a fixture and let the two-handed swing carry the volume.</p>
+            <button class="btn btn-primary btn-sm" data-logthis="Deadlift">Log Deadlift</button>
+            <button class="btn btn-secondary btn-sm" data-logthis="Two-Handed Swings">Log Two-Handed Swings</button>
+          </div>
+          <div class="day-card">
+            <h3>3 · One heavy, low-rep day a week</h3>
+            <p>Once a week, go heavy and keep the reps down: <strong>3–5 reps</strong> with the 30–34 kg bells for deadlift, rows and carries. That’s the strength you’ve already shown on 24 November and 1 December — this just gives it a regular slot.</p>
+            <button class="btn btn-primary btn-sm" data-logthis="Farmers Carry">Log Farmers Carry</button>
+            <button class="btn btn-secondary btn-sm" data-logthis="Double Arm Row">Log Double Arm Row</button>
+          </div>
+          <div class="day-card">
+            <h3>4 · Warm-ups back in their place — plus the wall sit</h3>
+            <p>Keep the <strong>Halo</strong> and <strong>Around the World</strong> — they’re clearly good for your shoulders — but as the first five minutes of a session, not main sets. That frees the main work for squats, hinges, rows and carries.</p>
+            <p><strong>New — Wall sit, every session:</strong> Do the full <strong>2-minute</strong> wall sit at the start of each workout, alongside the Halo and Around the World — no build-up needed; you already hold 2 minutes easily. It was never logged before, so it isn’t in your history; log it from now on and the log will show it.</p>
+            <p><strong>Form:</strong></p>
+            <ul>
+              <li>Back flat against the wall</li>
+              <li>Knees at about 90 degrees</li>
+              <li>Knees tracking over toes</li>
+              <li>Breathe steadily — do not hold your breath</li>
+            </ul>
+            <p><strong>Why it’s here:</strong> It builds quad and glute endurance in the squat position to support breaking the 18&nbsp;kg goblet squat ceiling, and it helps knee stability. It is knee-dominant work — it sits <em>alongside</em> the hinge day (deadlifts and swings), not instead of it.</p>
+            <button class="btn btn-primary btn-sm" data-logthis="Halo">Log Halo</button>
+            <button class="btn btn-secondary btn-sm" data-logthis="Around the World">Log Around the World</button>
+          </div>
+        </div>
+
+        <div class="plan-grid">
+          <div class="day-card">
+            <h3>Day A — Hinge + Squat + Press</h3>
+            <ul>
+              <li>Warm-up: Halo, Around the World (light, 1–2 sets) + Wall sit — full 2 minutes</li>
+              <li>Two-Handed Swings — the hinge</li>
+              <li>Goblet Squats — 20–24 kg, build the reps back up</li>
+              <li>Shoulder Press or Clean &amp; Press</li>
+              <li>Deadlift — on the week’s main hinge day</li>
+            </ul>
+          </div>
+          <div class="day-card">
+            <h3>Day B — Row + Carry + Core</h3>
+            <ul>
+              <li>Warm-up: Halo, Slingshot (light, 1–2 sets) + Wall sit — full 2 minutes</li>
+              <li>Double Arm Row or Gorilla Row</li>
+              <li>Single-Arm Row</li>
+              <li>Farmers Carry — heavy</li>
+              <li>Core: one rotation move, sensible reps — Russian Twists or a woodchopper variation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>The week</h2>
+          <table class="week-table">
+            <tbody>
+              <tr><td>Monday</td><td>Day A — hinge + squat + press</td></tr>
+              <tr><td>Tuesday</td><td>Day B — row + carry + core</td></tr>
+              <tr><td>Wednesday</td><td>Day A — hinge + squat + press</td></tr>
+              <tr><td>Thursday</td><td>Day B — row + carry + core</td></tr>
+              <tr><td>Friday</td><td>Heavy day — deadlift, rows and carries at 3–5 reps with the 30–34 kg bells</td></tr>
+              <tr><td>Weekend</td><td>Rest — the pattern your log already follows</td></tr>
+            </tbody>
+          </table>
+          <p class="muted small" style="margin-bottom:0; margin-top:0.9rem;">Keep the progression that’s already working: when a move feels comfortable at 5×15, step the weight up rather than adding more reps.</p>
+        </div>
+      </section>
+
+      <footer>
+        Kettlebell Logbook • Data stored locally in your browser • Calories are estimates
+      </footer>
+    </div>
+
+    <!-- In-page confirm dialog -->
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <h3 id="modalTitle">Are you sure?</h3>
+        <p id="modalText"></p>
+        <div class="modal-btns" id="modalBtns"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+    // Exercise Library — every exercise in Jim's log, with his own stats from the export.
+    const LIBRARY = [
+      {name:"Halo", cat:"Warm-up & Mobility", how:"Hold the bell by the horns at chest height and circle it slowly around your head, close to the skull, ribs down and elbows tucked. Reverse direction every set.", muscles:"Shoulders, upper back, core", start:"8 kg", n:66, max:16, last:"2026-11-27"},
+      {name:"Z Halo", cat:"Warm-up & Mobility", how:"A halo with a diagonal twist: circle the bell around your head as usual, but reach it across the body in a Z-shaped path as it comes past each shoulder. Slow and controlled throughout.", muscles:"Shoulders, obliques, upper back", start:"8 kg", n:4, max:16, last:"2026-12-03"},
+      {name:"Bicep Curls", cat:"Arms", how:"Hold the bell by the horns (or one in each hand), elbows pinned to your sides, and curl it up without swinging. Lower slowly — the way down is half the work.", muscles:"Biceps, forearms", start:"12 kg", n:35, max:18, last:"2026-12-03"},
+      {name:"Double Arm Row", cat:"Rows & Pulls", how:"Hinge at the hips with a flat back, bell (or a bell in each hand) hanging below your chest, and row it up to your ribs. Squeeze the shoulder blades together at the top.", muscles:"Lats, upper back, biceps", start:"16 kg", n:32, max:34, last:"2026-11-30"},
+      {name:"Goblet Squats", cat:"Squats & Legs", how:"Hold the bell by the horns at your chest, feet shoulder-width. Sit down between your heels, elbows inside your knees, chest tall, then stand by pushing the floor away.", muscles:"Quads, glutes, core", start:"16 kg", n:28, max:18, last:"2026-11-30"},
+      {name:"Around the World", cat:"Warm-up & Mobility", how:"Stand tall and pass the bell hand to hand in a circle around your waist, bracing your core so your hips and ribs don't sway. Switch direction each set.", muscles:"Core, shoulders, grip", start:"12 kg", n:26, max:18, last:"2026-12-01"},
+      {name:"Wall Sit", cat:"Warm-up & Mobility", how:"Slide down a wall until your knees are at about 90 degrees, back flat against the wall, knees tracking over your toes. Hold the position and breathe steadily — don't hold your breath. Your warm-up hold is the full 2 minutes, bodyweight only.", muscles:"Quads, glutes", start:"Bodyweight — 2-minute hold", n:0, max:null, last:null},
+      {name:"Tricep Overhead", cat:"Arms", how:"Hold the bell by the horns overhead with both hands, elbows pointing forward and close together. Lower it behind your head, then extend back up without flaring the elbows.", muscles:"Triceps, shoulders", start:"8 kg", n:25, max:16, last:"2026-12-03"},
+      {name:"Two-Handed Swings", cat:"Swings & Hinges", how:"Hike the bell back between your legs like a rugby pass, then snap your hips forward and let the bell float to chest height. It's a hip hinge, not a squat — your arms are just ropes.", muscles:"Glutes, hamstrings, back, grip", start:"16 kg", n:22, max:18, last:"2026-12-02"},
+      {name:"Forward Press", cat:"Presses", how:"Hold the bell at your chest by the horns and press it straight out in front of you to full arm extension, then pull it back under control. Brace hard so your lower back doesn't arch.", muscles:"Chest, shoulders, triceps, core", start:"12 kg", n:21, max:16, last:"2026-12-02"},
+      {name:"Upright Row", cat:"Rows & Pulls", how:"Hold the bell in front of your thighs and pull it up the front of your body to chest height, elbows leading and pointing out. Lower slowly.", muscles:"Shoulders, traps, biceps", start:"12 kg", n:19, max:18, last:"2026-12-02"},
+      {name:"Shoulder Press", cat:"Presses", how:"Rack the bell at your shoulder, wrist straight, then press it overhead until your arm is locked out beside your ear. Lower back to the rack with control.", muscles:"Shoulders, triceps, core", start:"12 kg", n:19, max:18, last:"2026-11-26"},
+      {name:"Single-Arm Row", cat:"Rows & Pulls", how:"Hinge forward with one hand braced on your thigh or a chair, back flat. Row the bell in the other hand up to your hip, keeping your shoulders square.", muscles:"Lats, upper back, biceps", start:"16 kg", n:17, max:18, last:"2026-11-26"},
+      {name:"Farmers Carry", cat:"Carries", how:"Pick up a heavy bell in each hand (or one side at a time), stand tall with shoulders packed down, and walk — slow, steady steps, no leaning. Set them down before your grip gives out.", muscles:"Grip, traps, core, legs", start:"18 kg per hand", n:14, max:34, last:"2026-11-24"},
+      {name:"Axe Swings / Woodchoppers", cat:"Core & Rotation", how:"Hold the bell with both hands up by one shoulder, then chop it diagonally down across your body towards the opposite knee, pivoting the back foot. Control it back up — don't let it drag you round.", muscles:"Obliques, core, shoulders", start:"8 kg", n:13, max:12, last:"2026-09-17"},
+      {name:"Axe Swings/Woodchoppers", cat:"Core & Rotation", how:"The same diagonal chop as Axe Swings / Woodchoppers — it appears in the log under both spellings. High by one shoulder, down across the body to the opposite knee.", muscles:"Obliques, core, shoulders", start:"8 kg", n:10, max:14, last:"2026-10-29"},
+      {name:"Clean", cat:"Presses & Cleans", how:"Swing the bell up and, as it rises, tuck your elbow and punch your hand through so the bell lands softly in the rack at your shoulder — it should roll around your wrist, not flip over and bang it.", muscles:"Hips, back, shoulders, grip", start:"14 kg", n:10, max:18, last:"2026-10-29"},
+      {name:"Deadlift", cat:"Swings & Hinges", how:"Bell between your feet, hinge at the hips with a flat back and grip the handle. Push the floor away and stand tall, squeezing your glutes; hinge back down the same way.", muscles:"Glutes, hamstrings, back", start:"18 kg", n:9, max:32, last:"2026-10-21"},
+      {name:"Overhead Press", cat:"Presses", how:"Press the bell from the rack (or from chest height, by the horns) straight overhead to a locked-out arm, biceps by your ear. Lower under control.", muscles:"Shoulders, triceps", start:"12 kg", n:9, max:18, last:"2026-10-30"},
+      {name:"Clean & Press", cat:"Presses & Cleans", how:"Clean the bell to the rack, press it overhead, lower it back to the rack, then swing it down and repeat — one clean, one press, every rep.", muscles:"Full body: hips, back, shoulders, triceps", start:"12 kg", n:9, max:18, last:"2026-12-02"},
+      {name:"Russian Twists", cat:"Core & Rotation", how:"Sit with knees bent and heels down (or lightly raised), bell at your chest. Rotate your whole trunk to tap the bell down beside each hip in turn — turn your shoulders, not just your arms.", muscles:"Obliques, core", start:"8 kg", n:8, max:16, last:"2026-11-24"},
+      {name:"Curl to Press to Tricep Extension", cat:"Combos", how:"One flowing combo: curl the bell up, press it overhead, lower it behind your head into a tricep extension, then reverse the whole sequence back to the start. That's one rep.", muscles:"Biceps, shoulders, triceps", start:"8 kg", n:8, max:14, last:"2026-11-19"},
+      {name:"Uppercut", cat:"Core & Rotation", how:"Hold the bell at hip height and drive it diagonally up across your body in an uppercut arc, rotating through the hips and trunk. Alternate sides or do all one side, then swap.", muscles:"Obliques, shoulders, core", start:"8 kg", n:8, max:14, last:"2026-11-18"},
+      {name:"Other", cat:"Combos", how:"The logbook's catch-all. In your log, entries marked Other include swings, triceps work, a bent-over row, a hip-to-halo and front raises — the note on each entry says which.", muscles:"Varies — see the note on each entry", start:"As logged", n:7, max:18, last:"2026-09-08"},
+      {name:"Overhead Woodchoppers", cat:"Core & Rotation", how:"Start with the bell held high overhead, then chop it down across your body towards the opposite knee, hinging and rotating as you go. Stand tall to reset before the next rep.", muscles:"Obliques, core, shoulders, lats", start:"8 kg", n:7, max:16, last:"2026-12-01"},
+      {name:"Standing Twist", cat:"Core & Rotation", how:"Stand tall, bell held at chest height with both hands, and rotate your trunk side to side under control, hips facing forward. Small range, braced core.", muscles:"Obliques, core", start:"8 kg", n:6, max:12, last:"2026-09-24"},
+      {name:"Sitting Twist", cat:"Core & Rotation", how:"Seated version of the standing twist: sit tall with legs out or knees bent, bell at your chest, and rotate your trunk side to side without rocking your hips.", muscles:"Obliques, core", start:"8 kg", n:6, max:14, last:"2026-10-21"},
+      {name:"Kettlebell Swing", cat:"Swings & Hinges", how:"The classic two-handed swing, logged under its own name in October–November: hike it back, snap the hips, let it float to chest height. Hinge, don't squat.", muscles:"Glutes, hamstrings, back, grip", start:"16 kg", n:6, max:18, last:"2026-11-06"},
+      {name:"Figure-8", cat:"Warm-up & Mobility", how:"Hinge slightly and pass the bell hand to hand in a figure-8 between and around your legs, staying low and keeping your chest up. Change direction halfway.", muscles:"Core, grip, hips, coordination", start:"12 kg", n:4, max:12, last:"2026-09-03"},
+      {name:"Front Raise", cat:"Presses", how:"Hold the bell by the horns at thigh height and raise it straight out in front of you to shoulder height, then lower slowly. No swinging — if you need momentum, it's too heavy.", muscles:"Front shoulders, core", start:"8 kg", n:4, max:18, last:"2026-09-24"},
+      {name:"Sword Chop(Hold Handle)", cat:"Core & Rotation", how:"Grip the handle with both hands and draw the bell up high across one side like drawing a sword, then chop diagonally down across your body. Pivot the back foot as you chop.", muscles:"Obliques, shoulders, core", start:"8 kg", n:4, max:8, last:"2026-12-03"},
+      {name:"Overshoulder Woodchoppers", cat:"Core & Rotation", how:"Start with the bell up over one shoulder, then chop it down and across towards the opposite hip, turning through the trunk. Reset tall between reps.", muscles:"Obliques, core, shoulders", start:"8 kg", n:4, max:16, last:"2026-12-03"},
+      {name:"Towel Reaper", cat:"Swings & Hinges", how:"Loop a towel through the handle and swing holding the towel ends. The longer, floppier grip makes the bell swing freer — it punishes lazy timing and builds a serious grip. Keep the weight modest.", muscles:"Grip, glutes, hamstrings, back", start:"12 kg", n:3, max:18, last:"2026-09-01"},
+      {name:"American Swings", cat:"Swings & Hinges", how:"A two-handed swing taken all the way overhead, so the bell finishes above your head with arms straight. Demands good shoulder mobility — keep the ribs down at the top.", muscles:"Glutes, hamstrings, shoulders, back", start:"12 kg", n:3, max:8, last:"2026-11-05"},
+      {name:"One-Arm Swings", cat:"Swings & Hinges", how:"The swing with one hand: hike it back, snap the hips and let it float to chest height while your free hand stays out for balance. Keep your shoulders square — don't let the bell twist you.", muscles:"Glutes, hamstrings, grip, core", start:"12 kg", n:3, max:14, last:"2026-10-16"},
+      {name:"Sitting Woodchop", cat:"Core & Rotation", how:"Seated on the floor, chop the bell diagonally from high on one side down to the floor beside the opposite hip, rotating your trunk. Sit tall again to reset.", muscles:"Obliques, core", start:"8 kg", n:3, max:12, last:"2026-09-18"},
+      {name:"KB Press Ups", cat:"Presses", how:"Press-ups with your hands gripping a bell's handle (or one hand on a bell) for an extra-deep stretch at the bottom and a wobble your chest and core have to control. Keep the body in one line.", muscles:"Chest, triceps, shoulders, core", start:"Bodyweight", n:3, max:12, last:"2026-09-18"},
+      {name:"Half Crush Grip Goblet Press", cat:"Presses", how:"Hold the bell upside down by the round body itself — a crush grip — at your chest, then press it up. The grip has to squeeze hard the whole way, which is the point.", muscles:"Grip, forearms, shoulders, chest", start:"8 kg", n:3, max:16, last:"2026-11-24"},
+      {name:"Standing Front Overhead", cat:"Presses", how:"Hold the bell out in front of you and take it up overhead in one standing movement, finishing locked out above your head before lowering it back down the same path.", muscles:"Shoulders, core, triceps", start:"8 kg", n:3, max:16, last:"2026-11-23"},
+      {name:"Twist on Knees", cat:"Core & Rotation", how:"Kneeling tall with hips locked straight, bell at your chest, rotate your trunk side to side. Kneeling takes your legs out of it, so the rotation is all core.", muscles:"Obliques, core, glutes", start:"8 kg", n:2, max:18, last:"2026-08-31"},
+      {name:"Squat Straighten Hamstrings Squat Stand Up", cat:"Squats & Legs", how:"A mobility drill: squat down holding the bell (or your toes), straighten your legs to fold into a hamstring stretch, drop back into the squat, then stand up. Slow, one flowing cycle per rep.", muscles:"Hamstrings, hips, quads, mobility", start:"8 kg", n:2, max:12, last:"2026-09-01"},
+      {name:"Rotation(Hip to Op Shoulder)", cat:"Core & Rotation", how:"Move the bell on a diagonal from one hip up to the opposite shoulder, rotating through the trunk as it travels — the lift-and-chop path in reverse. Control it back down the same line.", muscles:"Obliques, core, shoulders", start:"8 kg", n:2, max:12, last:"2026-09-23"},
+      {name:"Slingshot", cat:"Warm-up & Mobility", how:"Pass the bell hand to hand in a circle around your body at hip height — the standing around-the-world's faster cousin. Stay tall and braced; change direction each set.", muscles:"Core, grip, shoulders", start:"12 kg", n:2, max:12, last:"2026-09-10"},
+      {name:"Suitcase Deadlift", cat:"Swings & Hinges", how:"Bell on the floor beside one foot. Hinge and grip it like picking up a suitcase, then stand tall without leaning away from the weight. All one side, then swap.", muscles:"Glutes, hamstrings, core, grip", start:"16 kg", n:2, max:18, last:"2026-11-05"},
+      {name:"BO Double Arm Row", cat:"Rows & Pulls", how:"Bent-over double arm row: hinge deep with a flat back and row both bells (or one bell held with both hands) up to your ribs together. Logged at a hefty 30 kg.", muscles:"Lats, upper back, biceps", start:"18 kg", n:2, max:30, last:"2026-09-21"},
+      {name:"Sitting Z Press", cat:"Presses", how:"Sit on the floor with legs straight out in front, bell racked at your shoulder, and press overhead. With no legs to help and nothing to lean on, it's all shoulder and core.", muscles:"Shoulders, triceps, core", start:"8 kg", n:2, max:8, last:"2026-09-23"},
+      {name:"Sitting Overhead Twist Trident", cat:"Core & Rotation", how:"Seated, bell held overhead with both hands, rotate your trunk side to side while the bell stays high. Small, controlled turns with a tall spine.", muscles:"Obliques, core, shoulders", start:"8 kg", n:2, max:12, last:"2026-09-22"},
+      {name:"Overhead Goblet Press", cat:"Presses", how:"Hold the bell by the horns at your chest, goblet-style, and press it straight overhead to lockout. Lower back to the chest under control.", muscles:"Shoulders, triceps, core", start:"12 kg", n:2, max:18, last:"2026-12-02"},
+      {name:"Kneeling Twist", cat:"Core & Rotation", how:"Kneel tall, bell at your chest, and rotate side to side like the twist on knees — hips still, trunk turning. Slow it down to feel the obliques work.", muscles:"Obliques, core", start:"8 kg", n:1, max:12, last:"2026-09-08"},
+      {name:"Sitting Twist to Overhead", cat:"Core & Rotation", how:"Seated: twist the bell down beside one hip, then as you come back to centre press it overhead. Twist, centre, press — that's one rep; alternate sides.", muscles:"Obliques, core, shoulders", start:"8 kg", n:1, max:8, last:"2026-09-11"},
+      {name:"Unilateral Front Squat", cat:"Squats & Legs", how:"Rack one bell at one shoulder and squat with the load on a single side. Your core has to fight to keep you upright and square — start lighter than your goblet squat.", muscles:"Quads, glutes, core", start:"12 kg", n:1, max:12, last:"2026-09-18"},
+      {name:"Sitting Shoulder Press", cat:"Presses", how:"Seated on a chair or the floor, press the bell from shoulder height to overhead. Sitting removes the leg drive, so the shoulders do all of it.", muscles:"Shoulders, triceps", start:"8 kg", n:1, max:8, last:"2026-09-18"},
+      {name:"Squat to Woodchop", cat:"Combos", how:"Squat down with the bell low beside one side, then stand and chop it diagonally up across your body as you rise. Squat, stand, chop — one flowing rep.", muscles:"Legs, glutes, obliques, shoulders", start:"8 kg", n:1, max:14, last:"2026-10-16"},
+      {name:"Double Arm Shoulder Press", cat:"Presses", how:"A bell in each hand (or one bell held with both), pressed overhead together. Both arms work as one — good for balanced, heavier pressing.", muscles:"Shoulders, triceps, core", start:"12 kg", n:1, max:12, last:"2026-11-20"},
+      {name:"Gorilla Row", cat:"Rows & Pulls", how:"Wide stance, hinged over two bells on the floor. Row one bell up while the other stays planted, alternating sides like a gorilla knuckling the ground. Your 30 kg bell got its first outing here on 1 December.", muscles:"Lats, upper back, grip, core", start:"16 kg", n:1, max:30, last:"2026-12-01"}
+    ];
+    </script>
+
+    <script>
+    // ===== Jim's logbook, pre-loaded from his export of 3 Dec 2026 =====
+    // Rows: [id, date, exercise, weight, sets, reps, notes, createdAt, calories]
+    const SEED_PROFILE = { age: 64, height: 178, weight: 88.1 };
+    const SEED_ROWS = [["msrsekgplr04b","2026-08-13","Deadlift",18,3,10,"","2026-08-13T17:23:31.225Z",25],["msrsf0ss8ftxs","2026-08-13","Goblet Squats",18,3,10,"","2026-08-13T17:23:52.396Z",24],["msrsfoefaj2i6","2026-08-13","Clean",18,3,10,"","2026-08-13T17:24:22.983Z",25],["msrsg24q8ovg5","2026-08-13","Single-Arm Row",18,6,10,"","2026-08-13T17:24:40.778Z",43],["msrsh54wjos7d","2026-08-13","Upright Row",18,3,10,"","2026-08-13T17:25:31.328Z",22],["msrsheiqcww1i","2026-08-13","Russian Twists",12,3,10,"","2026-08-13T17:25:43.490Z",17],["msrshl3e84d4n","2026-08-13","Around the World",18,3,10,"","2026-08-13T17:25:52.010Z",19],["msrsidr9jk70f","2026-08-12","Farmers Carry",18,3,10,"","2026-08-13T17:26:29.157Z",20],["msspptibm4ybh","2026-08-14","Around the World",18,5,10,"","2026-08-14T08:56:03.491Z",32],["msspq9cim3g7e","2026-08-14","Shoulder Press",18,3,10,"","2026-08-14T08:56:24.018Z",24],["msspqnbeyuutv","2026-08-14","Clean",18,3,10,"","2026-08-14T08:56:42.122Z",25],["msspqsjxnxgst","2026-08-14","Bicep Curls",18,3,10,"","2026-08-14T08:56:48.909Z",19],["msyfgmvy965sy","2026-08-18","Bicep Curls",12,3,10,"","2026-08-18T08:55:35.902Z",15],["msyfh8s8kagpr","2026-08-18","Single-Arm Row",12,6,10,"","2026-08-18T08:56:04.280Z",35],["msyfhxsvjcxy5","2026-08-18","Goblet Squats",18,3,10,"","2026-08-18T08:56:36.703Z",24],["msyfirp6uppwt","2026-08-18","Around the World",18,6,10,"Both Ways","2026-08-18T08:57:15.450Z",39],["msyfjb5haf9uq","2026-08-18","Halo",12,6,10,"","2026-08-18T08:57:40.661Z",31],["msyfjsmc5r4sz","2026-08-18","Russian Twists",12,6,10,"","2026-08-18T08:58:03.300Z",35],["msyfk6xqv867i","2026-08-18","Overhead Press",12,3,10,"","2026-08-18T08:58:21.854Z",19],["msyfl3vbtt0xh","2026-08-18","Other",12,3,10,"Swings","2026-08-18T08:59:04.535Z",16],["mszuyhn0xubrt","2026-08-19","Halo",12,3,10,"","2026-08-19T08:57:09.324Z",15],["mszuz2h9z5pb3","2026-08-19","Standing Twist",12,3,10,"","2026-08-19T08:57:36.333Z",17],["mszuzt5326bvn","2026-08-19","Axe Swings / Woodchoppers",12,6,10,"","2026-08-19T08:58:10.887Z",36],["mszv0j2y2e3kh","2026-08-19","Upright Row",18,3,10,"","2026-08-19T08:58:44.506Z",22],["mszv0ui9x1o8l","2026-08-19","Forward Press",12,3,10,"","2026-08-19T08:58:59.313Z",19],["mszv2776h30g4","2026-08-19","Single-Arm Row",12,6,10,"","2026-08-19T09:00:02.418Z",35],["mszv2x3257zyq","2026-08-19","Russian Twists",12,3,20,"","2026-08-19T09:00:35.966Z",35],["mszv3cbhfacln","2026-08-19","Bicep Curls",12,3,10,"","2026-08-19T09:00:55.709Z",15],["mt1b21x0l25et","2026-08-20","Twist on Knees",18,6,10,"","2026-08-20T09:15:35.604Z",43],["mt1b2elo5yww4","2026-08-20","Goblet Squats",18,3,10,"","2026-08-20T09:15:52.044Z",24],["mt1b3zdtkgrqx","2026-08-20","Halo",12,6,10,"Both ways","2026-08-20T09:17:05.633Z",31],["mt1b4sb50g2uh","2026-08-20","Around the World",18,3,20,"","2026-08-20T09:17:43.121Z",39],["mt1b5218juapc","2026-08-20","Clean",12,3,10,"","2026-08-20T09:17:55.724Z",20],["mt1b5sc3g6p82","2026-08-20","Towel Reaper",18,3,10,"","2026-08-20T09:18:29.811Z",23],["mt1b6nw2l3u6m","2026-08-20","Two-Handed Swings",12,3,10,"","2026-08-20T09:19:10.706Z",18],["mt1b7o1iaj0hf","2026-08-20","Axe Swings / Woodchoppers",12,3,10,"","2026-08-20T09:19:57.558Z",18],["mt2qx7oiu0cww","2026-08-21","Halo",12,3,20,"","2026-08-21T09:27:29.826Z",31],["mt2qxp31gvtoc","2026-08-21","Axe Swings / Woodchoppers",12,6,10,"","2026-08-21T09:27:52.381Z",36],["mt2qy4de4rrtk","2026-08-21","Clean",12,3,10,"","2026-08-21T09:28:12.194Z",20],["mt2qyc6k0jlyx","2026-08-21","Shoulder Press",12,3,10,"","2026-08-21T09:28:22.316Z",19],["mt2qyqpuimx3u","2026-08-21","Bicep Curls",12,3,10,"","2026-08-21T09:28:41.154Z",15],["mt2qzegb7j221","2026-08-21","Around the World",18,3,20,"","2026-08-21T09:29:11.915Z",39],["mt2qzrtyeqdjj","2026-08-21","Goblet Squats",18,3,10,"","2026-08-21T09:29:29.254Z",24],["mt34tnmgdl613","2026-08-20","Other",12,5,10,"Triceps","2026-08-21T15:56:38.488Z",27],["mt34uce6pdt5k","2026-08-21","Towel Reaper",18,3,10,"","2026-08-21T15:57:10.590Z",23],["mt34uwq4g0cxz","2026-08-21","Farmers Carry",18,3,10,"","2026-08-21T15:57:36.940Z",20],["mt34vb3ejrgjc","2026-08-21","Figure-8",12,3,10,"","2026-08-21T15:57:55.562Z",15],["mt34vtbxhjhpz","2026-08-21","Upright Row",18,3,10,"","2026-08-21T15:58:19.197Z",22],["mt34wb9mxejis","2026-08-21","Around the World",18,3,20,"","2026-08-21T15:58:42.442Z",39],["mt34wyjisoj7z","2026-08-21","Forward Press",12,3,10,"","2026-08-21T15:59:12.606Z",19],["mt34y9a9hlgyw","2026-08-21","Tricep Overhead",12,5,10,"","2026-08-21T16:00:13.185Z",32],["mt717ftdirkht","2026-08-24","Clean & Press",12,3,10,"","2026-08-24T09:26:27.793Z",22],["mt717olt333gk","2026-08-24","Forward Press",12,3,10,"","2026-08-24T09:26:39.185Z",19],["mt718cppxdzuv","2026-08-24","Axe Swings / Woodchoppers",12,6,10,"","2026-08-24T09:27:10.429Z",36],["mt7190gnb4kfs","2026-08-24","Sitting Twist",12,6,10,"","2026-08-24T09:27:41.207Z",35],["mt719joqxvt1r","2026-08-24","Around the World",18,6,10,"","2026-08-24T09:28:06.122Z",39],["mt71daslx7bun","2026-08-24","Squat Straighten Hamstrings Squat Stand Up",12,3,10,"","2026-08-24T09:31:01.221Z",19],["mt71dtb0z4xw0","2026-08-24","Halo",12,6,10,"","2026-08-24T09:31:25.212Z",31],["mt8gyy7spz8p3","2026-08-25","Halo",12,6,10,"","2026-08-25T09:35:31.768Z",31],["mt8h0l5iey5hw","2026-08-25","Other",18,3,10,"Bent Over Row","2026-08-25T09:36:48.150Z",20],["mt8h1glltqiuu","2026-08-25","Single-Arm Row",18,6,10,"","2026-08-25T09:37:28.905Z",43],["mt8h1vg80ga4d","2026-08-25","Upright Row",18,3,10,"","2026-08-25T09:37:48.152Z",22],["mt8h2z411mr61","2026-08-25","Shoulder Press",16,3,10,"8kg per arm","2026-08-25T09:38:39.553Z",22],["mt8h3j3jyy4yj","2026-08-25","Tricep Overhead",12,3,10,"","2026-08-25T09:39:05.455Z",19],["mt8h3w5a6rmls","2026-08-25","Bicep Curls",12,3,10,"","2026-08-25T09:39:22.366Z",15],["mt8h4fwelk19g","2026-08-25","Around the World",18,1,100,"","2026-08-25T09:39:47.966Z",64],["mt8h5sob82cwh","2026-08-25","Two-Handed Swings",8,2,10,"","2026-08-25T09:40:51.179Z",10],["mt8h64e76651l","2026-08-25","American Swings",8,1,10,"","2026-08-25T09:41:06.367Z",5],["mt9x1klnq9eur","2026-08-26","Halo",12,6,10,"","2026-08-26T09:53:14.123Z",31],["mt9x2cs2raarq","2026-08-26","American Swings",8,3,10,"","2026-08-26T09:53:50.642Z",16],["mt9x4ixibs6ua","2026-08-26","Upright Row",18,3,10,"","2026-08-26T09:55:31.926Z",22],["mt9x50303i95t","2026-08-26","Goblet Squats",18,3,10,"","2026-08-26T09:55:54.156Z",24],["mt9x5eztoeg3f","2026-08-26","Sitting Twist",12,3,10,"","2026-08-26T09:56:13.481Z",17],["mt9x5tj3zaven","2026-08-26","Clean & Press",12,3,10,"","2026-08-26T09:56:32.319Z",22],["mt9x63v9hytip","2026-08-26","Forward Press",12,3,10,"","2026-08-26T09:56:45.717Z",19],["mt9x6otejjpvk","2026-08-26","Around the World",18,2,40,"","2026-08-26T09:57:12.866Z",52],["mta941c49kylg","2026-08-26","Axe Swings / Woodchoppers",12,6,10,"","2026-08-26T15:31:04.516Z",36],["mta94j0n30e8c","2026-08-26","Single-Arm Row",18,6,10,"","2026-08-26T15:31:27.431Z",43],["mta954w9oze4z","2026-08-26","Standing Twist",12,5,10,"","2026-08-26T15:31:55.785Z",29],["mta95h510n0lp","2026-08-26","Deadlift",18,3,10,"","2026-08-26T15:32:11.653Z",25],["mta95r4op6k18","2026-08-26","Clean",18,3,10,"","2026-08-26T15:32:24.600Z",25],["mta96aagcct38","2026-08-26","Figure-8",12,3,10,"","2026-08-26T15:32:49.432Z",15],["mta979qt5cali","2026-08-26","Bicep Curls",16,3,10,"8kg KB per arm","2026-08-26T15:33:35.381Z",18],["mtbaibcrcpr02","2026-08-27","Halo",12,4,12,"","2026-08-27T08:57:56.475Z",25],["mtbaiqdlajwv3","2026-08-27","Around the World",18,4,16,"","2026-08-27T08:58:15.945Z",41],["mtbajdberdbza","2026-08-27","Other",12,3,10,"Hip to Halo","2026-08-27T08:58:45.674Z",16],["mtbakhck2ljvv","2026-08-27","Other",12,3,10,"Front Raise","2026-08-27T08:59:37.556Z",16],["mtballv5sae2b","2026-08-27","Sitting Twist",8,3,10,"","2026-08-27T09:00:30.065Z",14],["mtbam3em7uxkk","2026-08-27","Bicep Curls",12,3,10,"","2026-08-27T09:00:52.798Z",15],["mtbao1bde7u7o","2026-08-27","Curl to Press to Tricep Extension",12,4,12,"","2026-08-27T09:02:23.401Z",31],["mtcqm3vqcbl4r","2026-08-28","Halo",12,4,12,"","2026-08-28T09:16:33.446Z",25],["mtcqmsvdazpal","2026-08-28","Curl to Press to Tricep Extension",8,4,12,"","2026-08-28T09:17:05.833Z",25],["mtcqn7fvkuo6s","2026-08-28","Around the World",12,4,16,"","2026-08-28T09:17:24.715Z",33],["mtcqnpmxgnd1m","2026-08-28","Standing Twist",12,4,12,"","2026-08-28T09:17:48.297Z",28],["mth17qamihd28","2026-08-31","Curl to Press to Tricep Extension",12,4,12,"","2026-08-31T09:24:23.134Z",31],["mth18h4uc8qy1","2026-08-31","Halo",12,4,12,"","2026-08-31T09:24:57.918Z",25],["mth19rosdrzyp","2026-08-31","Goblet Squats",18,4,12,"","2026-08-31T09:25:58.252Z",38],["mth1admw1wt25","2026-08-31","Axe Swings / Woodchoppers",12,4,12,"","2026-08-31T09:26:26.696Z",29],["mth1b7jmkiobw","2026-08-31","Single-Arm Row",18,4,12,"","2026-08-31T09:27:05.458Z",35],["mth1bv7igj90n","2026-08-31","Around the World",18,4,16,"","2026-08-31T09:27:36.126Z",41],["mth1d185z3vus","2026-08-31","Russian Twists",12,4,24,"","2026-08-31T09:28:30.581Z",55],["mthkbtlazo57y","2026-08-31","Bicep Curls",12,4,12,"","2026-08-31T18:19:26.734Z",25],["mthkch15tiim2","2026-08-31","Upright Row",18,4,12,"","2026-08-31T18:19:57.113Z",35],["mthkdmclcpovx","2026-08-31","Farmers Carry",18,8,12,"","2026-08-31T18:20:50.661Z",65],["mthkem8ht2h5c","2026-08-31","Twist on Knees",12,8,12,"","2026-08-31T18:21:37.169Z",55],["mthkf6nextmxy","2026-08-31","Figure-8",12,4,12,"","2026-08-31T18:22:03.626Z",25],["mthkgq6onhvin","2026-08-31","Single-Arm Row",8,8,12,"","2026-08-31T18:23:15.600Z",46],["mtiglg1moh8ke","2026-09-01","Two-Handed Swings",12,2,30,"","2026-09-01T09:22:43.450Z",36],["mtigmobiv1l7y","2026-09-01","Curl to Press to Tricep Extension",12,4,12,"","2026-09-01T09:23:40.830Z",31],["mtignbqllr9nm","2026-09-01","Halo",12,4,12,"","2026-09-01T09:24:11.181Z",25],["mtignuyik4w29","2026-09-01","Squat Straighten Hamstrings Squat Stand Up",12,4,12,"","2026-09-01T09:24:36.091Z",31],["mtigomntduchw","2026-09-01","Around the World",18,2,50,"","2026-09-01T09:25:11.993Z",64],["mtigpesxen9zq","2026-09-01","Towel Reaper",12,4,12,"","2026-09-01T09:25:48.465Z",29],["mtitl2s53ws60","2026-09-01","Deadlift",18,4,12,"","2026-09-01T15:26:21.269Z",40],["mtitm10geqw2u","2026-09-01","Two-Handed Swings",12,4,12,"","2026-09-01T15:27:05.632Z",29],["mtitn0qrdevz8","2026-09-01","One-Arm Swings",8,4,12,"Left & Right Arms","2026-09-01T15:27:51.939Z",25],["mtitnn882ft5h","2026-09-01","Clean",12,4,12,"","2026-09-01T15:28:21.080Z",32],["mtitokewn7l8m","2026-09-01","Double Arm Row",18,4,12,"","2026-09-01T15:29:04.089Z",35],["mtitpfui6o706","2026-09-01","Farmers Carry",18,4,12,"Marching","2026-09-01T15:29:44.826Z",33],["mtjvp7ne0dfl9","2026-09-02","Halo",12,4,12,"","2026-09-02T09:13:19.610Z",25],["mtjvpzlldl1ij","2026-09-02","Rotation(Hip to Op Shoulder)",12,4,12,"","2026-09-02T09:13:55.833Z",31],["mtjvqp2jes0k7","2026-09-02","Bicep Curls",12,4,12,"","2026-09-02T09:14:28.843Z",25],["mtjvrl8zow0t7","2026-09-02","Shoulder Press",16,4,12,"2 x 8kg","2026-09-02T09:15:10.547Z",36],["mtjvs9mu1gzvq","2026-09-02","Upright Row",18,5,12,"","2026-09-02T09:15:42.150Z",43],["mtjvtb3kuzxjg","2026-09-02","Two-Handed Swings",12,4,12,"","2026-09-02T09:16:30.704Z",29],["mtjvty8j6i335","2026-09-02","Forward Press",12,4,12,"","2026-09-02T09:17:00.691Z",31],["mtka6muf1zg3s","2026-09-02","Around the World",18,2,50,"","2026-09-02T15:58:47.079Z",64],["mtka7549w1zvn","2026-09-02","Tricep Overhead",12,4,12,"","2026-09-02T15:59:10.761Z",31],["mtka81qnhthgh","2026-09-02","Double Arm Row",8,8,20,"","2026-09-02T15:59:53.040Z",77],["mtka8y8zfq8vt","2026-09-02","Curl to Press to Tricep Extension",8,4,12,"","2026-09-02T16:00:35.171Z",25],["mtka9i2nzlx1b","2026-09-02","Russian Twists",12,4,12,"","2026-09-02T16:01:00.863Z",28],["mtlb7y2953cgo","2026-09-03","Halo",8,4,20,"","2026-09-03T09:15:34.065Z",34],["mtlb8r6dm3qr0","2026-09-03","Curl to Press to Tricep Extension",8,4,20,"","2026-09-03T09:16:11.797Z",42],["mtlb9dnqc2sp4","2026-09-03","Two-Handed Swings",8,4,20,"","2026-09-03T09:16:40.934Z",40],["mtlb9wj3ygvxx","2026-09-03","Figure-8",8,4,20,"","2026-09-03T09:17:05.391Z",34],["mtlbach4oya28","2026-09-03","Forward Press",8,1,50,"","2026-09-03T09:17:26.056Z",26],["mtlorp8mlsfib","2026-09-03","Bicep Curls",12,4,12,"","2026-09-03T15:34:50.758Z",25],["mtlos4to71c9q","2026-09-03","Tricep Overhead",12,4,12,"","2026-09-03T15:35:10.956Z",31],["mtlot9cio2lzy","2026-09-03","Overhead Press",16,4,12,"","2026-09-03T15:36:03.474Z",36],["mtlou4h8dxe7k","2026-09-03","Axe Swings / Woodchoppers",8,4,12,"","2026-09-03T15:36:43.820Z",24],["mtloutlgp2rg2","2026-09-03","Upright Row",8,8,12,"","2026-09-03T15:37:16.372Z",46],["mtlovg8bje4ot","2026-09-03","Standing Twist",8,1,50,"","2026-09-03T15:37:45.707Z",24],["mtmqox3rlkq01","2026-09-04","Halo",12,4,12,"","2026-09-04T09:16:26.391Z",25],["mtmqpftgos0at","2026-09-04","Goblet Squats",18,4,12,"","2026-09-04T09:16:50.644Z",38],["mtmqqzhwcycfp","2026-09-04","Double Arm Row",18,4,12,"","2026-09-04T09:18:02.804Z",35],["mtmqrfwgr5ll2","2026-09-04","Bicep Curls",18,4,12,"","2026-09-04T09:18:24.064Z",31],["mtmqrv884zcz1","2026-09-04","Upright Row",18,4,12,"","2026-09-04T09:18:43.928Z",35],["mtmqsegzhsmud","2026-09-04","Single-Arm Row",18,4,12,"","2026-09-04T09:19:08.867Z",35],["mtmqststxc0bd","2026-09-04","Shoulder Press",12,4,12,"","2026-09-04T09:19:28.733Z",31],["mtmqt7yeob25o","2026-09-04","Forward Press",12,4,12,"","2026-09-04T09:19:47.079Z",31],["mtn4rz9o6j53g","2026-09-04","Sitting Twist",12,4,12,"","2026-09-04T15:50:43.788Z",28],["mtn4smrk3zdy1","2026-09-04","Sitting Woodchop",8,4,12,"","2026-09-04T15:51:14.240Z",25],["mtn4t61zmpaho","2026-09-04","Farmers Carry",18,4,30,"","2026-09-04T15:51:39.239Z",82],["mtn4tskdrk24x","2026-09-04","Around the World",18,2,50,"","2026-09-04T15:52:08.413Z",64],["mtr0wn6eglmct","2026-09-07","Halo",12,4,12,"","2026-09-07T09:13:27.638Z",25],["mtr0x8mf3rzb4","2026-09-07","Front Raise",12,4,12,"","2026-09-07T09:13:55.431Z",26],["mtr0y2j2w21q5","2026-09-07","Double Arm Row",18,4,12,"","2026-09-07T09:14:34.190Z",35],["mtr0zdxx33iwn","2026-09-07","Bicep Curls",18,4,12,"With towel","2026-09-07T09:15:35.637Z",31],["mtr0zt4uw7ghn","2026-09-07","Tricep Overhead",12,4,12,"","2026-09-07T09:15:55.326Z",31],["mtr11ayj4578l","2026-09-07","Axe Swings / Woodchoppers",8,4,12,"","2026-09-07T09:17:05.083Z",24],["mtrfbm3z2w7k5","2026-09-07","Front Raise",12,4,12,"","2026-09-07T15:57:00.719Z",26],["mtrfcavx8a0w1","2026-09-07","Single-Arm Row",18,4,12,"","2026-09-07T15:57:32.829Z",35],["mtrfcq034dcit","2026-09-07","Deadlift",18,4,12,"","2026-09-07T15:57:52.419Z",40],["mtrfd1ue1sk4g","2026-09-07","Forward Press",12,4,12,"","2026-09-07T15:58:07.766Z",31],["mtsggmzirt8nr","2026-09-08","Sitting Twist",12,4,12,"","2026-09-08T09:16:40.926Z",28],["mtsgh6ixiuony","2026-09-08","Axe Swings / Woodchoppers",12,4,12,"","2026-09-08T09:17:06.249Z",29],["mtsghzlbl7f4h","2026-09-08","Russian Twists",12,4,12,"","2026-09-08T09:17:43.919Z",28],["mtsgj2urf3d7a","2026-09-08","Other",12,4,12,"Lying Hip Thrusts","2026-09-08T09:18:34.803Z",26],["mtsgjjdh5ko02","2026-09-08","Forward Press",12,4,12,"","2026-09-08T09:18:56.213Z",31],["mtsgmrqod38fh","2026-09-08","Other",16,4,12,"Lying Fly-8kg per arm","2026-09-08T09:21:27.024Z",31],["mtsu4p90m1fk7","2026-09-07","Goblet Squats",18,4,12,"","2026-09-08T15:39:18.612Z",38],["mtsu5fby1cwt9","2026-09-08","Goblet Squats",18,4,12,"","2026-09-08T15:39:52.414Z",38],["mtsu5ues9vzwr","2026-09-08","Overhead Press",18,4,12,"","2026-09-08T15:40:11.956Z",38],["mtsu6akr2h4vk","2026-09-08","Clean & Press",12,4,12,"","2026-09-08T15:40:32.907Z",35],["mtsu6v7wsugoq","2026-09-08","Kneeling Twist",12,4,12,"","2026-09-08T15:40:59.660Z",26],["mtsu7jv0d2ngq","2026-09-08","Upright Row",18,4,12,"","2026-09-08T15:41:31.596Z",35],["mtsu8kb7hxuiz","2026-09-08","Double Arm Row",18,4,12,"","2026-09-08T15:42:18.835Z",35],["mtsu92it908zl","2026-09-08","Halo",12,4,12,"","2026-09-08T15:42:42.437Z",25],["mttvkzfhbfozj","2026-09-09","Deadlift",30,4,12,"","2026-09-09T09:07:44.093Z",56],["mttvlo8xaz74y","2026-09-09","Farmers Carry",30,4,12,"","2026-09-09T09:08:16.257Z",46],["mttvmve7qj93e","2026-09-09","Two-Handed Swings",12,4,12,"","2026-09-09T09:09:12.175Z",29],["mttvo1ui0g8ml","2026-09-09","Axe Swings / Woodchoppers",12,4,12,"","2026-09-09T09:10:07.194Z",29],["mttvolsyw4vkm","2026-09-09","Bicep Curls",18,4,12,"","2026-09-09T09:10:33.058Z",31],["mttvplfxqrvpf","2026-09-09","Double Arm Row",30,4,12,"","2026-09-09T09:11:19.245Z",48],["mtu9gr8fp0wlt","2026-09-09","Slingshot",12,4,12,"","2026-09-09T15:36:21.471Z",26],["mtu9ha123oazw","2026-09-09","Halo",12,4,12,"","2026-09-09T15:36:45.830Z",25],["mtu9hpu56fnj4","2026-09-09","Clean & Press",18,4,12,"","2026-09-09T15:37:06.317Z",44],["mtu9idmwkis8j","2026-09-09","Bicep Curls",18,4,12,"","2026-09-09T15:37:37.160Z",31],["mtu9j0i5ve49y","2026-09-09","Tricep Overhead",12,4,12,"","2026-09-09T15:38:06.797Z",31],["mtu9jh0wdk0ew","2026-09-09","Forward Press",12,4,12,"","2026-09-09T15:38:28.208Z",31],["mtvsfdbsrsslo","2026-09-10","Slingshot",12,4,12,"","2026-09-10T17:14:55.672Z",26],["mtvsfoypgnvly","2026-09-10","Halo",12,4,12,"","2026-09-10T17:15:10.753Z",25],["mtvsg18tl1qv3","2026-09-10","Overhead Press",12,4,12,"","2026-09-10T17:15:26.669Z",31],["mtvsgf0wmyq27","2026-09-10","Around the World",12,4,30,"","2026-09-10T17:15:44.528Z",62],["mtwruyyjz970i","2026-09-11","Double Arm Row",8,4,12,"","2026-09-11T09:46:50.107Z",23],["mtwrvhrqyw3u4","2026-09-11","Sitting Twist to Overhead",8,4,12,"","2026-09-11T09:47:14.486Z",25],["mtwrvtn7jfwxb","2026-09-11","Bicep Curls",12,4,12,"","2026-09-11T09:47:29.875Z",25],["mtwrwaj99qn8r","2026-09-11","Clean & Press",12,4,12,"","2026-09-11T09:47:51.765Z",35],["mtwrwl92377qu","2026-09-11","Overhead Press",12,4,12,"","2026-09-11T09:48:05.654Z",31],["mu11a80kjpmzi","2026-09-14","Uppercut",8,4,12,"","2026-09-14T09:21:42.932Z",22],["mu11bhay3uttz","2026-09-14","Goblet Squats",18,4,12,"","2026-09-14T09:22:41.626Z",38],["mu11ckmwo6b8r","2026-09-14","Axe Swings / Woodchoppers",12,4,12,"","2026-09-14T09:23:32.600Z",29],["mu11d7fdqgn2e","2026-09-14","Double Arm Row",18,4,12,"","2026-09-14T09:24:02.137Z",35],["mu11dr832ix5f","2026-09-14","Single-Arm Row",18,8,12,"","2026-09-14T09:24:27.795Z",69],["mu11eakctu8bd","2026-09-14","Halo",12,4,12,"","2026-09-14T09:24:52.860Z",25],["mu1fgn151lvbj","2026-09-14","Two-Handed Swings",12,4,12,"","2026-09-14T15:58:36.953Z",29],["mu1fh1qn5yoz0","2026-09-14","Bicep Curls",18,4,12,"","2026-09-14T15:58:56.015Z",31],["mu1fhcph71y2d","2026-09-14","Tricep Overhead",12,4,12,"","2026-09-14T15:59:10.229Z",31],["mu1fi14f7jjuj","2026-09-14","Upright Row",18,4,12,"","2026-09-14T15:59:41.871Z",35],["mu1fihg1q788l","2026-09-14","Standing Twist",12,4,12,"","2026-09-14T16:00:03.025Z",28],["mu2hb81jbklwh","2026-09-15","Halo",12,4,12,"","2026-09-15T09:38:09.655Z",25],["mu2hbtha806rj","2026-09-15","Axe Swings / Woodchoppers",8,4,12,"","2026-09-15T09:38:37.438Z",24],["mu2hc1alrjona","2026-09-15","Goblet Squats",18,4,12,"","2026-09-15T09:38:47.565Z",38],["mu2hcacn14kvj","2026-09-15","Forward Press",12,4,12,"","2026-09-15T09:38:59.303Z",31],["mu2hcv65tt4oq","2026-09-15","Suitcase Deadlift",18,4,12,"","2026-09-15T09:39:26.285Z",40],["mu2hd7l4tns6s","2026-09-15","Shoulder Press",12,4,12,"","2026-09-15T09:39:42.376Z",31],["mu3win5addf98","2026-09-16","Halo",12,4,12,"","2026-09-16T09:31:36.238Z",25],["mu3wj0qdt9j0r","2026-09-16","Clean",18,4,12,"","2026-09-16T09:31:53.845Z",40],["mu3wj8ia4i2io","2026-09-16","Goblet Squats",18,4,12,"","2026-09-16T09:32:03.922Z",38],["mu3wjuwucutb0","2026-09-16","Double Arm Row",18,4,12,"","2026-09-16T09:32:32.958Z",35],["mu3wnrj68uedi","2026-09-16","Sitting Woodchop",12,4,12,"","2026-09-16T09:35:35.202Z",31],["mu49ryoazj8hg","2026-09-16","Uppercut",12,8,12,"","2026-09-16T15:42:46.090Z",52],["mu49t3noxrmik","2026-09-16","Deadlift",18,4,12,"","2026-09-16T15:43:39.204Z",40],["mu49uzmlghc6q","2026-09-16","KB Press Ups",1,5,12,"","2026-09-16T15:45:07.293Z",21],["mu49w8gg30ub2","2026-09-16","Single-Arm Row",12,8,12,"","2026-09-16T15:46:05.392Z",55],["mu5azt1aao7bv","2026-09-17","Halo",12,4,12,"","2026-09-17T09:04:37.822Z",25],["mu5b0w0r4h8c7","2026-09-17","Axe Swings / Woodchoppers",12,8,12,"","2026-09-17T09:05:28.347Z",58],["mu5b1oic75bky","2026-09-17","Two-Handed Swings",12,8,12,"","2026-09-17T09:06:05.268Z",58],["mu5b28w3fb39f","2026-09-17","KB Press Ups",8,4,12,"","2026-09-17T09:06:31.683Z",25],["mu5b2mrb2ting","2026-09-17","Front Raise",8,4,12,"","2026-09-17T09:06:49.655Z",22],["mu6tzhstq6nvz","2026-09-18","Halo",12,4,12,"","2026-09-18T10:44:02.141Z",25],["mu6tzroxw5g5i","2026-09-18","Two-Handed Swings",12,4,12,"","2026-09-18T10:44:14.961Z",29],["mu6u0ngkkhtrd","2026-09-18","BO Double Arm Row",18,4,20,"","2026-09-18T10:44:56.132Z",58],["mu6u295xfjjoz","2026-09-18","Single-Arm Row",15,8,10,"","2026-09-18T10:46:10.917Z",52],["mu6u2yl8eqxog","2026-09-18","Goblet Squats",18,4,12,"","2026-09-18T10:46:43.868Z",38],["mu6uacamcc1m2","2026-09-18","Overhead Press",12,4,12,"","2026-09-18T10:52:28.222Z",31],["mu749x0afqtur","2026-09-18","Unilateral Front Squat",12,4,12,"","2026-09-18T15:32:04.570Z",31],["mu74ag1nbvce1","2026-09-18","One-Arm Swings",8,4,12,"","2026-09-18T15:32:29.243Z",25],["mu74b8jpxh1ku","2026-09-18","Sitting Shoulder Press",8,4,12,"","2026-09-18T15:33:06.181Z",25],["mu74ca25j91tc","2026-09-18","Sitting Woodchop",8,4,12,"","2026-09-18T15:33:54.797Z",25],["mu74cx4iltztu","2026-09-18","Sitting Z Press",8,4,12,"","2026-09-18T15:34:24.690Z",25],["mu74ddljvypwb","2026-09-18","KB Press Ups",12,4,12,"","2026-09-18T15:34:46.039Z",31],["mub2gw3x50sr6","2026-09-21","Halo",12,4,12,"","2026-09-21T09:52:35.469Z",25],["mub2h6x6dvde4","2026-09-21","Bicep Curls",18,4,12,"","2026-09-21T09:52:49.482Z",31],["mub2hozmpswq4","2026-09-21","Overhead Press",12,4,12,"","2026-09-21T09:53:12.898Z",31],["mub2hzg2xzsos","2026-09-21","Goblet Squats",18,4,12,"","2026-09-21T09:53:26.450Z",38],["mub2iirpuvtf3","2026-09-21","BO Double Arm Row",30,4,12,"","2026-09-21T09:53:51.493Z",48],["mubfadlrphwey","2026-09-21","Two-Handed Swings",12,4,30,"","2026-09-21T15:51:26.559Z",73],["mubfao355tv7u","2026-09-21","Halo",12,4,12,"","2026-09-21T15:51:40.145Z",25],["mubfba80o1843","2026-09-21","Sitting Overhead Twist Trident",12,4,12,"","2026-09-21T15:52:08.832Z",31],["mubfbgvmzo3zi","2026-09-21","Forward Press",12,4,12,"","2026-09-21T15:52:17.458Z",31],["mubfc2othrpi5","2026-09-21","Deadlift",18,4,12,"","2026-09-21T15:52:45.725Z",40],["muchce19846cj","2026-09-22","Halo",12,5,12,"","2026-09-22T09:36:45.837Z",31],["muchcy9gx0da1","2026-09-22","Uppercut",12,8,12,"","2026-09-22T09:37:12.052Z",52],["muchdox8x4cjl","2026-09-22","Upright Row",18,4,12,"","2026-09-22T09:37:46.604Z",35],["muche7x1ub0eh","2026-09-22","Single-Arm Row",18,4,12,"","2026-09-22T09:38:11.221Z",35],["muchehllluk95","2026-09-22","Clean",18,4,12,"","2026-09-22T09:38:23.769Z",40],["muchfbjdditpe","2026-09-22","Two-Handed Swings",12,4,12,"","2026-09-22T09:39:02.569Z",29],["mucunexf80nnn","2026-09-22","Halo",12,4,12,"","2026-09-22T15:49:15.219Z",25],["mucunv56vg3gh","2026-09-22","Shoulder Press",16,4,12,"","2026-09-22T15:49:36.234Z",36],["mucuo6j239jnc","2026-09-22","Goblet Squats",18,4,12,"","2026-09-22T15:49:50.990Z",38],["mucuorza0phxs","2026-09-22","Sitting Overhead Twist Trident",12,4,12,"","2026-09-22T15:50:18.790Z",31],["mucup4qobs1uv","2026-09-22","Around the World",18,4,40,"","2026-09-22T15:50:35.328Z",103],["mudwq01ezlf4v","2026-09-23","Halo",12,4,12,"","2026-09-23T09:35:01.298Z",25],["mudwr469g1t3x","2026-09-23","Rotation(Hip to Op Shoulder)",12,4,12,"","2026-09-23T09:35:53.313Z",31],["mudwrniik1bi1","2026-09-23","Half Crush Grip Goblet Press",12,4,12,"","2026-09-23T09:36:18.378Z",31],["mudwsor8a47fz","2026-09-23","Two-Handed Swings",12,4,12,"","2026-09-23T09:37:06.644Z",29],["mudwt00wtyryz","2026-09-23","Goblet Squats",18,4,12,"","2026-09-23T09:37:21.248Z",38],["mudwtnaile2bw","2026-09-23","Curl to Press to Tricep Extension",12,4,12,"","2026-09-23T09:37:51.402Z",31],["muec665qvzn2m","2026-09-23","Halo",12,4,12,"","2026-09-23T16:47:29.966Z",25],["muec6diq9lyxf","2026-09-23","Two-Handed Swings",18,4,12,"","2026-09-23T16:47:39.506Z",36],["muec7jcjtciq3","2026-09-23","Sitting Z Press",8,4,12,"","2026-09-23T16:48:33.715Z",25],["muec9ee9zvsca","2026-09-23","Russian Twists",12,4,12,"","2026-09-23T16:50:00.609Z",28],["muec9ynoe25w6","2026-09-23","Tricep Overhead",12,4,12,"","2026-09-23T16:50:26.868Z",31],["muecbqlc5cvpw","2026-09-23","Double Arm Row",18,4,12,"","2026-09-23T16:51:49.728Z",35],["mufc8lgfqoqix","2026-09-24","Halo",12,4,15,"","2026-09-24T09:37:09.279Z",31],["mufc8v29mcr8k","2026-09-24","Bicep Curls",18,4,12,"","2026-09-24T09:37:21.729Z",31],["mufc997spzhvs","2026-09-24","Front Raise",18,4,12,"","2026-09-24T09:37:40.072Z",33],["mufc9fl9jo4en","2026-09-24","Two-Handed Swings",18,4,12,"","2026-09-24T09:37:48.333Z",36],["mufc9tqf4p5m6","2026-09-24","Half Crush Grip Goblet Press",12,4,12,"","2026-09-24T09:38:06.663Z",31],["mufcagfdeypdv","2026-09-24","Axe Swings/Woodchoppers",12,4,12,"","2026-09-24T09:38:36.073Z",29],["mufr2oee1aw9g","2026-09-24","Halo",12,5,12,"","2026-09-24T16:32:27.398Z",31],["mufr32vpt44a2","2026-09-24","Forward Press",12,4,12,"","2026-09-24T16:32:46.165Z",31],["mufr3heyaun1h","2026-09-24","Clean & Press",18,4,12,"","2026-09-24T16:33:05.002Z",44],["mufr400x5q6tu","2026-09-24","Farmers Carry",25,4,12,"","2026-09-24T16:33:29.121Z",40],["mufr4ou15l5av","2026-09-24","Standing Twist",12,4,12,"","2026-09-24T16:34:01.273Z",28],["mufr557ra2l07","2026-09-24","Goblet Squats",18,4,12,"","2026-09-24T16:34:22.503Z",38],["mugu7slmx5cj1","2026-09-25","Halo",12,4,12,"","2026-09-25T10:48:11.146Z",25],["mugu828mnl0z8","2026-09-25","Overhead Press",12,4,12,"","2026-09-25T10:48:23.638Z",31],["mugu8cv56l3ah","2026-09-25","Around the World",12,4,40,"","2026-09-25T10:48:37.409Z",82],["mugu8jaziutqo","2026-09-25","Forward Press",12,4,12,"","2026-09-25T10:48:45.755Z",31],["mugu93vyykvvn","2026-09-25","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-09-26","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-09-27","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-09-28","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-09-29","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-09-30","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-01","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-02","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-03","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-04","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-05","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-06","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-07","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-08","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-09","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-10","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mugu93vyykvvn","2026-10-11","Double Arm Row",18,4,12,"","2026-09-25T10:49:12.430Z",35],["mv516b0jabbxy","2026-10-12","Halo",12,5,12,"","2026-10-12T09:09:27.235Z",31],["mv516s3a64hc3","2026-10-12","Bicep Curls",18,5,12,"","2026-10-12T09:09:49.366Z",39],["mv517owosrapd","2026-10-12","Tricep Overhead",12,5,12,"","2026-10-12T09:10:31.896Z",38],["mv51911xitp08","2026-10-12","Axe Swings/Woodchoppers",12,5,12,"","2026-10-12T09:11:34.293Z",36],["mv5em5bd3wt4y","2026-10-12","Halo",12,5,12,"","2026-10-12T15:25:41.353Z",31],["mv5emy3zss3an","2026-10-12","Single-Arm Row",18,8,12,"","2026-10-12T15:26:18.671Z",69],["mv5enfaxc9ohg","2026-10-12","Kettlebell Swing",12,5,12,"","2026-10-12T15:26:40.953Z",36],["mv5enzfhkua2i","2026-10-12","Shoulder Press",8,8,12,"","2026-10-12T15:27:07.037Z",51],["mv6hg06w8nt4p","2026-10-13","Halo",12,5,12,"","2026-10-13T09:32:39.800Z",31],["mv6hgq0eewkpb","2026-10-13","Upright Row",18,5,12,"","2026-10-13T09:33:13.262Z",43],["mv6hhb0msswuh","2026-10-13","Goblet Squats",18,5,12,"","2026-10-13T09:33:40.486Z",48],["mv6hi291fpbt9","2026-10-13","Uppercut",12,6,12,"","2026-10-13T09:34:15.781Z",39],["mv6hiq7snpw86","2026-10-13","Farmers Carry",18,4,12,"","2026-10-13T09:34:46.840Z",33],["mv6v1lmgn6pzf","2026-10-13","Halo",12,5,12,"","2026-10-13T15:53:22.360Z",31],["mv6v1vdxi78ro","2026-10-13","Kettlebell Swing",12,5,12,"","2026-10-13T15:53:35.013Z",36],["mv6v2gleftbvr","2026-10-13","Axe Swings/Woodchoppers",12,5,12,"","2026-10-13T15:54:02.498Z",36],["mv6v3ospkwarm","2026-10-13","Forward Press",12,5,12,"","2026-10-13T15:54:59.785Z",38],["mv7wc79jqc1qz","2026-10-14","Halo",12,5,15,"","2026-10-14T09:17:22.759Z",39],["mv7wcw3sk37n8","2026-10-14","Bicep Curls",18,5,15,"","2026-10-14T09:17:54.952Z",48],["mv7wdhidwbdez","2026-10-14","Tricep Overhead",12,5,18,"","2026-10-14T09:18:22.693Z",57],["mv7wdvjosvrv2","2026-10-14","Farmers Carry",18,5,12,"","2026-10-14T09:18:40.884Z",41],["mv8a4nof5wb9i","2026-10-14","Halo",12,5,15,"","2026-10-14T15:43:25.407Z",39],["mv8a5h9lg2sno","2026-10-14","Overhead Goblet Press",18,5,12,"","2026-10-14T15:44:03.753Z",48],["mv8a5zmpc4gaj","2026-10-14","Deadlift",18,5,12,"","2026-10-14T15:44:27.553Z",50],["mv8a88kl408hp","2026-10-14","Double Arm Row",8,8,12,"","2026-10-14T15:46:12.453Z",46],["mv9co8lavaz8r","2026-10-15","Halo",12,5,12,"","2026-10-15T09:42:24.382Z",31],["mv9cottimqkkb","2026-10-15","Axe Swings/Woodchoppers",12,4,12,"","2026-10-15T09:42:51.894Z",29],["mv9cprn2v6zfq","2026-10-15","Shoulder Press",8,10,12,"","2026-10-15T09:43:35.726Z",63],["mv9cq4hr76y4u","2026-10-15","Kettlebell Swing",12,4,15,"","2026-10-15T09:43:52.383Z",36],["mv9cqhyd9g7m5","2026-10-15","Farmers Carry",30,4,12,"","2026-10-15T09:44:09.829Z",46],["mv9prm6wq5hv5","2026-10-15","Axe Swings/Woodchoppers",14,4,12,"","2026-10-15T15:48:56.984Z",31],["mv9prtla3k2s0","2026-10-15","Forward Press",14,4,12,"","2026-10-15T15:49:06.574Z",33],["mv9psw2efe51r","2026-10-15","Upright Row",14,8,12,"","2026-10-15T15:49:56.438Z",60],["mv9pti8baxz82","2026-10-15","Uppercut",14,8,12,"","2026-10-15T15:50:25.163Z",57],["mv9pu00w31wck","2026-10-15","Clean",14,4,12,"","2026-10-15T15:50:48.224Z",35],["mvato1sn51cga","2026-10-16","Bicep Curls",14,5,12,"","2026-10-16T10:25:55.223Z",33],["mvatohrllkxyf","2026-10-16","Tricep Overhead",14,5,12,"","2026-10-16T10:26:15.921Z",41],["mvatpcleghm9c","2026-10-16","Squat to Woodchop",14,5,12,"","2026-10-16T10:26:55.874Z",41],["mvatpv2xo5xqs","2026-10-16","One-Arm Swings",14,6,12,"","2026-10-16T10:27:19.833Z",50],["mvatq984yscph","2026-10-16","Shoulder Press",14,5,12,"","2026-10-16T10:27:38.164Z",41],["mvgidtvf5ozgc","2026-10-20","Halo",14,5,12,"","2026-10-20T09:56:39.675Z",33],["mvgif0j5yvtmk","2026-10-20","Axe Swings/Woodchoppers",14,5,12,"","2026-10-20T09:57:34.961Z",39],["mvgiffts9hxws","2026-10-20","Bicep Curls",14,5,12,"","2026-10-20T09:57:54.784Z",33],["mvgifsn2tp5eu","2026-10-20","Tricep Overhead",14,5,12,"","2026-10-20T09:58:11.390Z",41],["mvgig56d9yq81","2026-10-20","Kettlebell Swing",14,5,12,"","2026-10-20T09:58:27.637Z",39],["mvgsy4a7p3vo5","2026-10-20","Halo",14,5,15,"","2026-10-20T14:52:22.447Z",42],["mvgsypwa0dkxs","2026-10-20","Farmers Carry",32,5,15,"","2026-10-20T14:52:50.458Z",75],["mvgsz5bvqyg4g","2026-10-20","Upright Row",18,5,15,"","2026-10-20T14:53:10.459Z",54],["mvgszt69464vo","2026-10-20","Goblet Squats",18,5,15,"","2026-10-20T14:53:41.361Z",60],["mvhvpjxur3ppb","2026-10-21","Halo",14,5,15,"","2026-10-21T08:57:27.858Z",42],["mvhvq5l5eiy8v","2026-10-21","Shoulder Press",14,5,15,"","2026-10-21T08:57:55.913Z",52],["mvhvqto97qkc6","2026-10-21","Single-Arm Row",14,6,15,"","2026-10-21T08:58:27.129Z",56],["mvhvriav67o4r","2026-10-21","Two-Handed Swings",14,5,15,"","2026-10-21T08:58:59.047Z",49],["mviamyhmtta3e","2026-10-21","Goblet Squats",18,5,15,"","2026-10-21T15:55:20.986Z",60],["mviannkjhmdr2","2026-10-21","Axe Swings/Woodchoppers",14,5,15,"","2026-10-21T15:55:53.491Z",49],["mviao7swvhvqj","2026-10-21","Deadlift",32,4,15,"","2026-10-21T15:56:19.712Z",73],["mviap8jaj2a72","2026-10-21","Sitting Twist",14,5,15,"","2026-10-21T15:57:07.318Z",47],["mvjc3p56ji4jh","2026-10-22","Halo",14,5,15,"","2026-10-22T09:24:07.818Z",42],["mvjc3z4yzk9by","2026-10-22","Standing Front Overhead",14,5,15,"","2026-10-22T09:24:20.770Z",52],["mvjc4aijrq5o7","2026-10-22","Bicep Curls",14,5,15,"","2026-10-22T09:24:35.515Z",42],["mvjc4oi0hwme2","2026-10-22","Tricep Overhead",14,5,15,"","2026-10-22T09:24:53.640Z",52],["mvkrmj3799i1f","2026-10-23","Halo",14,5,15,"","2026-10-23T09:26:26.851Z",42],["mvkrmvc9l9kjh","2026-10-23","Shoulder Press",14,5,15,"","2026-10-23T09:26:42.729Z",52],["mvqj2j1f2tz49","2026-10-27","Halo",14,5,15,"","2026-10-27T10:13:33.795Z",42],["mvqj2w5ww6o37","2026-10-27","Bicep Curls",14,5,15,"","2026-10-27T10:13:50.804Z",42],["mvqj37s8rny8f","2026-10-27","Tricep Overhead",14,5,15,"","2026-10-27T10:14:05.864Z",52],["mvqwhbm2sytt4","2026-10-27","Axe Swings/Woodchoppers",14,5,15,"","2026-10-27T16:28:59.018Z",52],["mvqwhpy0wc426","2026-10-27","Upright Row",14,5,15,"","2026-10-27T16:29:17.592Z",47],["mvqwhw4v8tqn9","2026-10-27","Two-Handed Swings",14,5,15,"","2026-10-27T16:29:25.615Z",52],["mvs0wsz8a2npn","2026-10-28","Halo",14,5,15,"","2026-10-28T11:20:46.004Z",42],["mvs0xkztusiwl","2026-10-28","Axe Swings/Woodchoppers",14,6,15,"","2026-10-28T11:21:22.313Z",62],["mvs0y2mtmrhz4","2026-10-28","Shoulder Press",14,5,15,"","2026-10-28T11:21:45.173Z",52],["mvsbr0a8iwq4u","2026-10-28","Uppercut",14,6,15,"","2026-10-28T16:24:11.312Z",53],["mvsbrazvvuwik","2026-10-28","Forward Press",14,5,15,"","2026-10-28T16:24:25.195Z",52],["mvsbsb15kq9yr","2026-10-28","Shoulder Press",8,10,15,"","2026-10-28T16:25:11.897Z",79],["mvte59l8r44i4","2026-10-29","Halo",14,5,15,"","2026-10-29T10:19:01.964Z",42],["mvte5tsh2r4yi","2026-10-29","Axe Swings/Woodchoppers",14,5,15,"","2026-10-29T10:19:28.145Z",52],["mvte670fqzvha","2026-10-29","Bicep Curls",18,5,15,"","2026-10-29T10:19:45.279Z",48],["mvte6jpypanxv","2026-10-29","Tricep Overhead",14,5,15,"","2026-10-29T10:20:01.750Z",52],["mvtqso09uvflt","2026-10-29","Sword Chop(Hold Handle)",8,5,15,"","2026-10-29T16:13:09.129Z",34],["mvtqszpa7xomv","2026-10-29","Clean",18,5,15,"","2026-10-29T16:13:24.286Z",62],["mvtqtkg46i2u4","2026-10-29","Farmers Carry",25,10,15,"","2026-10-29T16:13:51.172Z",147],["mvusqxk02j20v","2026-10-30","Halo",14,5,15,"","2026-10-30T09:55:33.600Z",42],["mvusrfbr18wwt","2026-10-30","Sword Chop(Hold Handle)",8,5,15,"","2026-10-30T09:55:56.631Z",34],["mvusrrvv4urf4","2026-10-30","Overhead Press",14,5,15,"","2026-10-30T09:56:12.907Z",52],["mvz3tpfnd1jwn","2026-11-02","Halo",14,5,15,"","2026-11-02T10:16:43.523Z",42],["mvz3ua602ex6k","2026-11-02","Sword Chop(Hold Handle)",8,5,16,"","2026-11-02T10:17:10.392Z",36],["mvz3ut9c7kwyn","2026-11-02","Goblet Squats",18,5,10,"","2026-11-02T10:17:35.136Z",40],["mvz3v7cencten","2026-11-02","Bicep Curls",18,5,15,"","2026-11-02T10:17:53.390Z",48],["mvz3vonl4p517","2026-11-02","Tricep Overhead",14,5,15,"","2026-11-02T10:18:15.825Z",52],["mvzhu39tyca76","2026-11-02","Double Arm Row",26,5,18,"","2026-11-02T16:48:56.081Z",82],["mvzhuwwhhrsmk","2026-11-02","Around the World",18,5,30,"","2026-11-02T16:49:34.481Z",97],["mvzhva4f7q3pk","2026-11-02","Kettlebell Swing",18,5,15,"","2026-11-02T16:49:51.615Z",60],["mw0j2pddpw4q9","2026-11-03","Halo",14,5,15,"","2026-11-03T10:11:23.761Z",42],["mw0j33tzphb31","2026-11-03","Standing Front Overhead",14,5,15,"","2026-11-03T10:11:42.503Z",52],["mw0j3k2y89fmn","2026-11-03","Single-Arm Row",18,6,15,"","2026-11-03T10:12:03.562Z",65],["mw0j3x2lym04m","2026-11-03","Shoulder Press",14,5,15,"","2026-11-03T10:12:20.397Z",52],["mw0wzenxve9hg","2026-11-03","Goblet Squats",18,5,15,"","2026-11-03T16:40:44.541Z",60],["mw0wzyj9sql5m","2026-11-03","Around the World",18,5,30,"","2026-11-03T16:41:10.293Z",97],["mw0x0seib08jm","2026-11-03","Farmers Carry",25,4,30,"","2026-11-03T16:41:49.002Z",118],["mw1xo4rdf0ps1","2026-11-04","Halo",14,5,15,"","2026-11-04T09:47:44.281Z",42],["mw1xopk797imt","2026-11-04","Bicep Curls",14,5,15,"","2026-11-04T09:48:11.239Z",42],["mw1xoz6l3ps2h","2026-11-04","Tricep Overhead",14,5,15,"","2026-11-04T09:48:23.709Z",52],["mw1xpl5kzxvss","2026-11-04","Overhead Woodchoppers",14,5,15,"","2026-11-04T09:48:52.184Z",52],["mw2bvnb3b47wo","2026-11-04","Goblet Squats",14,5,15,"","2026-11-04T16:25:29.535Z",52],["mw2bvy6di5220","2026-11-04","Forward Press",14,5,15,"","2026-11-04T16:25:43.621Z",52],["mw2bw9ixsflw3","2026-11-04","Clean & Press",14,5,15,"","2026-11-04T16:25:58.329Z",60],["mw2bwn35otllv","2026-11-04","Around the World",14,5,20,"","2026-11-04T16:26:15.905Z",56],["mw3dts8u387q1","2026-11-05","Halo",14,5,15,"","2026-11-05T10:07:48.030Z",42],["mw3ducm96dc1f","2026-11-05","Uppercut",14,6,15,"","2026-11-05T10:08:14.433Z",53],["mw3duz5nzaqe1","2026-11-05","American Swings",8,6,15,"","2026-11-05T10:08:43.643Z",49],["mw3xrd62p339b","2026-11-05","Halo",14,5,15,"","2026-11-05T19:25:47.498Z",42],["mw3xsqctwtom4","2026-11-05","Shoulder Press",12,6,10,"","2026-11-05T19:26:51.245Z",38],["mw3xt8vfmu4eb","2026-11-05","Suitcase Deadlift",18,6,15,"","2026-11-05T19:27:15.243Z",78],["mw4spzm2f3j9m","2026-11-06","Halo",14,5,15,"","2026-11-06T09:52:31.370Z",42],["mw4sq843vt7dm","2026-11-06","Bicep Curls",14,5,15,"","2026-11-06T09:52:42.387Z",42],["mw4sqfrb4gk32","2026-11-06","Tricep Overhead",14,5,15,"","2026-11-06T09:52:52.295Z",52],["mw4sqlobziiye","2026-11-06","Kettlebell Swing",14,5,15,"","2026-11-06T09:52:59.963Z",52],["mwj3t8jxbxmjm","2026-11-16","Halo",14,5,15,"","2026-11-16T10:11:45.165Z",42],["mwj3til9a6s6q","2026-11-16","Shoulder Press",14,5,15,"","2026-11-16T10:11:58.173Z",52],["mwj3tt7xxgnr4","2026-11-16","Bicep Curls",14,5,15,"","2026-11-16T10:12:11.949Z",42],["mwj3u6hgzepup","2026-11-16","Tricep Overhead",14,5,15,"","2026-11-16T10:12:29.140Z",52],["mwkq18h3hgcua","2026-11-17","Halo",14,5,15,"","2026-11-17T13:21:36.039Z",42],["mwkq1v3h7al3o","2026-11-17","Overhead Woodchoppers",14,5,15,"","2026-11-17T13:22:05.357Z",52],["mwkq2gddrnijy","2026-11-17","Around the World",18,5,20,"","2026-11-17T13:22:32.929Z",64],["mwkwldfgo44q1","2026-11-17","Halo",14,6,15,"","2026-11-17T16:25:13.276Z",50],["mwkwn2b9ztsau","2026-11-17","Shoulder Press",8,6,20,"","2026-11-17T16:26:32.181Z",63],["mwkwnwfw1rmty","2026-11-17","Forward Press",14,6,15,"","2026-11-17T16:27:11.228Z",62],["mwkwp8p1fgqsg","2026-11-17","Upright Row",14,6,20,"","2026-11-17T16:28:13.765Z",75],["mwlykci87b4gb","2026-11-18","Overhead Woodchoppers",14,5,15,"","2026-11-18T10:08:10.832Z",52],["mwlykkqe0rfyt","2026-11-18","Two-Handed Swings",14,5,15,"","2026-11-18T10:08:21.494Z",52],["mwlyksuyeny41","2026-11-18","Bicep Curls",14,5,15,"","2026-11-18T10:08:32.026Z",42],["mwlyl91czlfvy","2026-11-18","Tricep Overhead",14,3,25,"","2026-11-18T10:08:52.992Z",52],["mwmcw7s6c6xzk","2026-11-18","Halo",14,5,15,"","2026-11-18T16:49:19.207Z",42],["mwmcwsc70jtev","2026-11-18","Uppercut",14,6,15,"","2026-11-18T16:49:45.847Z",53],["mwmcx5hxwswb0","2026-11-18","Goblet Squats",14,5,15,"","2026-11-18T16:50:02.901Z",52],["mwnho4etwalcw","2026-11-19","Halo",14,5,15,"","2026-11-19T11:50:45.845Z",42],["mwnhp3b5x44tq","2026-11-19","Curl to Press to Tricep Extension",14,5,15,"","2026-11-19T11:51:31.073Z",52],["mwnhpr90ho5du","2026-11-19","Forward Press",14,5,15,"","2026-11-19T11:52:02.100Z",52],["mwnskbfpm88ei","2026-11-19","Two-Handed Swings",18,5,15,"","2026-11-19T16:55:44.101Z",60],["mwnskpq9oboce","2026-11-19","Goblet Squats",18,5,15,"","2026-11-19T16:56:02.625Z",60],["mwnsl7omcc5jo","2026-11-19","Around the World",18,5,20,"","2026-11-19T16:56:25.894Z",64],["mwot6afbahmtv","2026-11-20","Halo",14,5,15,"","2026-11-20T10:00:35.399Z",42],["mwot6wlpxy4l3","2026-11-20","Overhead Woodchoppers",14,5,15,"","2026-11-20T10:01:04.141Z",52],["mwot7pk3gsg57","2026-11-20","Double Arm Shoulder Press",12,3,15,"","2026-11-20T10:01:41.667Z",29],["mwt4ujcuq4lhm","2026-11-23","Halo",16,5,15,"","2026-11-23T10:38:27.198Z",45],["mwt4uu3emph2b","2026-11-23","Bicep Curls",16,5,15,"","2026-11-23T10:38:41.114Z",45],["mwt4v3x0ttgqh","2026-11-23","Tricep Overhead",16,5,15,"","2026-11-23T10:38:53.844Z",56],["mwt4vi7l30mh1","2026-11-23","Standing Front Overhead",16,5,15,"","2026-11-23T10:39:12.369Z",56],["mwuje7jt8hbz0","2026-11-24","Halo",16,5,15,"","2026-11-24T10:13:25.818Z",45],["mwujeo1zb9kea","2026-11-24","Overhead Woodchoppers",16,5,15,"","2026-11-24T10:13:47.207Z",56],["mwujf3ncmlky8","2026-11-24","Two-Handed Swings",16,5,15,"","2026-11-24T10:14:07.416Z",56],["mwujforc7tcwd","2026-11-24","Half Crush Grip Goblet Press",16,5,15,"","2026-11-24T10:14:34.776Z",56],["mwuz3uzms5fzf","2026-11-24","Goblet Squats",16,5,15,"","2026-11-24T17:33:16.834Z",56],["mwuz4vgl0ih3e","2026-11-24","Russian Twists",16,5,15,"","2026-11-24T17:34:04.101Z",50],["mwuz6x9sy2o0c","2026-11-24","Double Arm Row",34,5,15,"","2026-11-24T17:35:39.760Z",83],["mwuz7ueaz8xgz","2026-11-24","Farmers Carry",34,5,15,"","2026-11-24T17:36:22.690Z",92],["mwvyipzz67ico","2026-11-25","Halo",16,5,15,"","2026-11-25T10:04:36.767Z",45],["mwvyjo5epkfvc","2026-11-25","Overshoulder Woodchoppers",16,4,20,"","2026-11-25T10:05:21.026Z",59],["mwvyjxwyg9ovp","2026-11-25","Bicep Curls",16,5,15,"","2026-11-25T10:05:33.682Z",45],["mwvyk4zpauiqn","2026-11-25","Tricep Overhead",16,5,15,"","2026-11-25T10:05:42.853Z",56],["mwwccco59zla6","2026-11-25","Goblet Squats",18,5,15,"","2026-11-25T16:31:34.181Z",60],["mwwccxlxayt5z","2026-11-25","Two-Handed Swings",18,5,15,"","2026-11-25T16:32:01.317Z",60],["mwwcdbn0rmtiq","2026-11-25","Around the World",18,5,20,"","2026-11-25T16:32:19.500Z",64],["mwxefldh7o34w","2026-11-26","Halo",16,5,15,"","2026-11-26T10:17:50.837Z",45],["mwxehf7ea13gk","2026-11-26","Single-Arm Row",18,6,10,"","2026-11-26T10:19:16.154Z",43],["mwxehwx6s6zfm","2026-11-26","Upright Row",18,5,15,"","2026-11-26T10:19:39.114Z",54],["mwxeiuo07gkos","2026-11-26","Double Arm Row",30,5,15,"","2026-11-26T10:20:22.848Z",76],["mwxsflfun3259","2026-11-26","Halo",16,5,15,"","2026-11-26T16:49:45.546Z",45],["mwxsfzyf183ao","2026-11-26","Shoulder Press",16,5,15,"","2026-11-26T16:50:04.359Z",56],["mwxsgoqmssjgh","2026-11-26","Clean & Press",16,3,10,"","2026-11-26T16:50:36.478Z",26],["mwxshbnzh2fdf","2026-11-26","Around the World",16,3,20,"","2026-11-26T16:51:06.191Z",36],["mwyud1v0wij1x","2026-11-27","Halo",16,5,15,"","2026-11-27T10:31:32.268Z",45],["mwyudart2i0kx","2026-11-27","Bicep Curls",16,5,15,"","2026-11-27T10:31:43.817Z",45],["mwyudi259f9ga","2026-11-27","Tricep Overhead",16,5,15,"","2026-11-27T10:31:53.261Z",56],["mx3504tc37cyw","2026-11-30","Z Halo",16,5,15,"","2026-11-30T10:40:30.048Z",45],["mx350v98wo90c","2026-11-30","Overhead Woodchoppers",16,5,15,"","2026-11-30T10:41:04.316Z",56],["mx3515nyqk5r2","2026-11-30","Double Arm Row",18,5,15,"","2026-11-30T10:41:17.806Z",54],["mx351fgtul1bm","2026-11-30","Goblet Squats",18,5,15,"","2026-11-30T10:41:30.509Z",60],["mx4jnh8inzaet","2026-12-01","Z Halo",16,5,15,"","2026-12-01T10:18:20.034Z",45],["mx4jnz000mrkb","2026-12-01","Overshoulder Woodchoppers",16,5,15,"","2026-12-01T10:18:43.056Z",56],["mx4jowvpxz27j","2026-12-01","Tricep Overhead",16,5,15,"","2026-12-01T10:19:26.965Z",56],["mx4jpdv53a9qu","2026-12-01","Bicep Curls",18,5,15,"","2026-12-01T10:19:48.977Z",48],["mx4xqsilnmb2r","2026-12-01","Overhead Woodchoppers",16,5,15,"","2026-12-01T16:52:49.245Z",56],["mx4xrb28miy4x","2026-12-01","Gorilla Row",30,5,15,"","2026-12-01T16:53:13.280Z",76],["mx4xrrs17dh9a","2026-12-01","Around the World",16,5,20,"","2026-12-01T16:53:34.945Z",60],["mx682stc0dij4","2026-12-02","Z Halo",16,5,15,"","2026-12-02T14:29:51.840Z",45],["mx683een6hirt","2026-12-02","Overshoulder Woodchoppers",16,5,15,"","2026-12-02T14:30:19.823Z",56],["mx684gc90ntj3","2026-12-02","Overhead Goblet Press",16,5,15,"","2026-12-02T14:31:08.985Z",56],["mx684oawfeu0i","2026-12-02","Forward Press",16,5,15,"","2026-12-02T14:31:19.304Z",56],["mx6cbls50zbg3","2026-12-02","Clean & Press",16,5,15,"","2026-12-02T16:28:41.094Z",65],["mx6cbt8lbahl2","2026-12-02","Two-Handed Swings",16,5,15,"","2026-12-02T16:28:50.757Z",56],["mx6ccbxsoevfr","2026-12-02","Upright Row",16,5,15,"","2026-12-02T16:29:14.992Z",50],["mx7ecq8ork8b0","2026-12-03","Z Halo",16,5,15,"","2026-12-03T10:13:18.936Z",45],["mx7edb2au81ub","2026-12-03","Overshoulder Woodchoppers",16,5,15,"","2026-12-03T10:13:45.922Z",56],["mx7edr4o8lak8","2026-12-03","Sword Chop(Hold Handle)",8,5,15,"","2026-12-03T10:14:06.744Z",34],["mx7ee1ki0ip9k","2026-12-03","Bicep Curls",16,5,15,"","2026-12-03T10:14:20.274Z",45],["mx7ee8xq33n93","2026-12-03","Tricep Overhead",16,5,15,"","2026-12-03T10:14:29.822Z",56]];
+
+    const STORAGE_KEY = 'kettlebell_logbook_v1';
+    const PROFILE_KEY = 'kettlebell_profile_v1';
+    const SESSIONS_KEY = 'kettlebell_sessions_v1';
+    let entries = [];
+    let sessions = {};
+    let progressChart = null;
+    let exerciseChart = null;
+    let selectedWeight = null;
+
+    // ========== IN-PAGE CONFIRM DIALOG ==========
+    function askConfirm(title, text, buttons) {
+      return new Promise(resolve => {
+        const backdrop = document.getElementById('modalBackdrop');
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalText').textContent = text;
+        const btnWrap = document.getElementById('modalBtns');
+        btnWrap.innerHTML = '';
+        buttons.forEach(b => {
+          const btn = document.createElement('button');
+          btn.className = 'btn ' + (b.cls || 'btn-ghost');
+          btn.textContent = b.label;
+          btn.addEventListener('click', () => {
+            backdrop.classList.remove('show');
+            resolve(b.value);
+          });
+          btnWrap.appendChild(btn);
+        });
+        backdrop.classList.add('show');
+      });
+    }
+
+    // ========== STORAGE ==========
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) {
+          // First run in this browser: load Jim's exported logbook.
+          entries = SEED_ROWS.map(r => ({
+            id: r[0], date: r[1], exercise: r[2], weight: r[3], sets: r[4], reps: r[5],
+            notes: r[6], volume: r[3] * r[4] * r[5], createdAt: r[7], calories: r[8]
+          }));
+          saveEntries();
+          if (localStorage.getItem(PROFILE_KEY) === null) {
+            localStorage.setItem(PROFILE_KEY, JSON.stringify(SEED_PROFILE));
+          }
+        } else {
+          entries = JSON.parse(raw);
+          if (!Array.isArray(entries)) entries = [];
+        }
+        entries.forEach(e => {
+          if (typeof e.calories !== 'number') e.calories = estimateCalories(e);
+        });
+      } catch (err) {
+        entries = [];
+      }
+    }
+
+    function saveEntries() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (err) {}
+    }
+
+    // ========== SESSION TIMES (start / finish per training day) ==========
+    function loadSessions() {
+      try {
+        const raw = localStorage.getItem(SESSIONS_KEY);
+        sessions = raw ? JSON.parse(raw) : {};
+        if (!sessions || typeof sessions !== 'object' || Array.isArray(sessions)) sessions = {};
+      } catch (err) { sessions = {}; }
+    }
+
+    function saveSessions() {
+      try { localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions)); } catch (err) {}
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function timeToMin(t) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(t || '');
+      return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null;
+    }
+
+    // Minutes between a start and stop time — the actual difference between
+    // the two (wrapping past midnight, so 23:30 → 00:15 is 45 minutes).
+    // Returns null when either time is missing.
+    function sessionDurationMin(start, finish) {
+      const s = timeToMin(start), f = timeToMin(finish);
+      if (s === null || f === null) return null;
+      return ((f - s) % 1440 + 1440) % 1440;
+    }
+
+    function timeOfDay(iso) {
+      const d = new Date(iso);
+      return isNaN(d) ? '' : pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+
+    function addMinutesToTime(t, mins) {
+      const base = timeToMin(t);
+      if (base === null) return '';
+      const total = ((base + mins) % 1440 + 1440) % 1440;
+      return pad2(Math.floor(total / 60)) + ':' + pad2(total % 60);
+    }
+
+    // Jim's standing pattern up to now: two 26-minute sessions with a
+    // 2-minute gap — a 54-minute span per training day. From Monday
+    // 7 December 2026 he enters the real start and stop times himself.
+    const BACKFILL_CUTOFF = '2026-12-07';
+    const BACKFILL_MINUTES = 54;
+
+    // The session for one training day. If Jim set start and stop times for
+    // the day, they are used exactly as entered and the length is the
+    // difference between them. For a day before 7 Dec 2026 with no times
+    // set, the day counts as 54 minutes (two 26-minute sessions with a
+    // 2-minute gap), starting at the day's first logged entry with the stop
+    // 54 minutes later. For a day on or after 7 Dec 2026 with no times set,
+    // start and stop fall back to the day's first and last logged entries.
+    function getDaySession(dateStr) {
+      const day = entries.filter(e => e.date === dateStr);
+      const stored = sessions[dateStr] || {};
+      const created = day.map(e => e.createdAt).filter(Boolean).sort();
+      const timesSet = Boolean(stored.start && stored.finish);
+      const backfilled = !timesSet && dateStr < BACKFILL_CUTOFF && created.length > 0;
+      let start, finish, durationMin;
+      if (timesSet) {
+        start = stored.start;
+        finish = stored.finish;
+        durationMin = sessionDurationMin(start, finish);
+      } else if (backfilled) {
+        start = timeOfDay(created[0]);
+        finish = addMinutesToTime(start, BACKFILL_MINUTES);
+        durationMin = BACKFILL_MINUTES;
+      } else {
+        start = created.length ? timeOfDay(created[0]) : '';
+        finish = created.length ? timeOfDay(created[created.length - 1]) : '';
+        durationMin = sessionDurationMin(start, finish);
+      }
+      return {
+        date: dateStr,
+        start,
+        finish,
+        durationMin,
+        timesSet,
+        backfilled,
+        calories: day.reduce((s, e) => s + (e.calories || estimateCalories(e)), 0),
+        volume: day.reduce((s, e) => s + (e.volume || 0), 0),
+        sets: day.reduce((s, e) => s + (e.sets || 0), 0),
+        reps: day.reduce((s, e) => s + (e.sets || 0) * (e.reps || 0), 0),
+        exercises: day.slice()
+          .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)))
+          .map(e => e.exercise + ' ' + e.weight + 'kg ' + e.sets + '×' + e.reps)
+          .join('; ')
+      };
+    }
+
+    function updateDurationLabel() {
+      const el = document.getElementById('sessionDuration');
+      const start = document.getElementById('startTime').value;
+      const finish = document.getElementById('finishTime').value;
+      if (start && finish) {
+        const d = sessionDurationMin(start, finish);
+        el.textContent = d === 0
+          ? 'Start and stop are the same time, so the session length is 0 minutes. Saved for the date above and used by the Health Connect export.'
+          : 'Session length: ' + d + ' minutes (' + start + ' – ' + finish + '). Saved for the date above and used by the Health Connect export.';
+      } else if (start || finish) {
+        el.textContent = 'Enter both the start and the stop time — the session length is the difference between them. Times are saved for the date above and used by the Health Connect export.';
+      } else if (document.getElementById('date').value && document.getElementById('date').value < BACKFILL_CUTOFF) {
+        el.textContent = 'No times set for this date — in the Health Connect export this day counts as 54 minutes (two 26-minute sessions with a 2-minute gap). Enter times here if you want this day to use different ones.';
+      } else {
+        el.textContent = 'Enter the start and stop times — the session length is worked out from the difference between them. Times are saved for the date above and used by the Health Connect export.';
+      }
+    }
+
+    // Load the stored times for the date currently in the form.
+    function applySessionToForm() {
+      const date = document.getElementById('date').value;
+      const stored = (date && sessions[date]) || {};
+      document.getElementById('startTime').value = stored.start || '';
+      document.getElementById('finishTime').value = stored.finish || '';
+      updateDurationLabel();
+    }
+
+    // Save whatever is in the time fields against the form's date.
+    function readSessionFromForm() {
+      const date = document.getElementById('date').value;
+      if (!date) return;
+      const start = document.getElementById('startTime').value;
+      const finish = document.getElementById('finishTime').value;
+      if (start || finish) {
+        sessions[date] = { start, finish };
+      } else {
+        delete sessions[date];
+      }
+      saveSessions();
+    }
+
+    function setupSessionTimes() {
+      const startEl = document.getElementById('startTime');
+      const finishEl = document.getElementById('finishTime');
+      document.getElementById('date').addEventListener('change', applySessionToForm);
+      startEl.addEventListener('input', () => {
+        readSessionFromForm();
+        updateDurationLabel();
+        updateSessionCals();
+      });
+      startEl.addEventListener('change', () => { readSessionFromForm(); updateDurationLabel(); });
+      finishEl.addEventListener('input', () => {
+        readSessionFromForm();
+        updateDurationLabel();
+        updateSessionCals();
+      });
+      finishEl.addEventListener('change', () => { readSessionFromForm(); updateDurationLabel(); });
+      // The form's Clear button resets the inputs — put the date and any
+      // saved session times for it straight back.
+      document.getElementById('entryForm').addEventListener('reset', () => {
+        setTimeout(() => { setDefaultDate(); applySessionToForm(); }, 0);
+      });
+    }
+
+    // ========== PROFILE ==========
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p.age) document.getElementById('userAge').value = p.age;
+          if (p.height) document.getElementById('userHeight').value = p.height;
+          if (p.weight) document.getElementById('userWeight').value = p.weight;
+        }
+      } catch (err) {}
+    }
+
+    function saveProfile() {
+      const profile = {
+        age: parseFloat(document.getElementById('userAge').value) || 64,
+        height: parseFloat(document.getElementById('userHeight').value) || 178,
+        weight: parseFloat(document.getElementById('userWeight').value) || 89
+      };
+      try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (err) {}
+      return profile;
+    }
+
+    function setupProfile() {
+      ['userAge', 'userHeight', 'userWeight'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          saveProfile();
+          entries.forEach(e => { e.calories = estimateCalories(e); });
+          saveEntries();
+          renderAll();
+          updateSessionCals();
+        });
+      });
+    }
+
+    function getBodyWeightKg() {
+      return parseFloat(document.getElementById('userWeight').value) || 89;
+    }
+
+    // ========== CALORIE ESTIMATION (as in Jim's app) ==========
+    function estimateCalories(entry) {
+      const totalReps = entry.sets * entry.reps;
+      const kbKg = entry.weight;
+      const bodyKg = getBodyWeightKg();
+      const BW_lb = bodyKg * 2.20462;
+      const KB_lb = kbKg * 2.20462;
+
+      let base = totalReps * (0.00155 * BW_lb + 0.0115 * KB_lb);
+
+      const ex = (entry.exercise || '').toLowerCase();
+      let M = 1.0;
+      if (ex.includes('american swing')) M = 1.08;
+      else if (ex.includes('one-arm swing') || ex.includes('single-arm swing')) M = 1.05;
+      else if (ex.includes('swing')) M = 1.05;
+      else if (ex.includes('snatch')) M = 1.18;
+      else if (ex.includes('clean') && ex.includes('press')) M = 1.22;
+      else if (ex.includes('clean')) M = 1.10;
+      else if (ex.includes('turkish') || ex.includes('get-up')) M = 1.30;
+      else if (ex.includes('deadlift')) M = 1.15;
+      else if (ex.includes('goblet') || ex.includes('squat')) M = 1.05;
+      else if (ex.includes('press') || ex.includes('shoulder') || ex.includes('overhead')) M = 1.05;
+      else if (ex.includes('row')) M = 0.95;
+      else if (ex.includes('plank pull') || ex.includes('plank drag')) M = 1.05;
+      else if (ex.includes('half knee woodchop') || (ex.includes('woodchop') && !ex.includes('axe'))) M = 1.05;
+      else if (ex.includes('towel reaper')) M = 1.05;
+      else if (ex.includes('twist on knees') || ex.includes('sitting twist') || ex.includes('standing twist') || ex.includes('russian twist')) M = 0.95;
+      else if (ex.includes('curl') || ex.includes('tricep') || ex.includes('halo') || ex.includes('figure') || ex.includes('around')) M = 0.85;
+      else if (ex.includes('farmers') || ex.includes('carry')) M = 1.05;
+      else if (ex.includes('windmill') || ex.includes('axe')) M = 1.05;
+      else M = 0.90;
+
+      return Math.max(1, Math.round(base * M));
+    }
+
+    // ========== MAIN NAVIGATION ==========
+    function showView(name) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (name === 'analysis') renderAnalysis();
+      if (name === 'tracker' && document.getElementById('graphs').classList.contains('active')) updateCharts();
+    }
+
+    function setupNav() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => showView(btn.dataset.view));
+      });
+    }
+
+    // ========== TRACKER TABS ==========
+    function activateTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === name));
+      if (name === 'graphs') updateCharts();
+      if (name === 'history') renderHistory();
+      if (name === 'data') updateDataInfo();
+      if (name === 'log') updateSessionCals();
+    }
+
+    function setupTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      });
+    }
+
+    // ========== WEIGHT BUTTONS ==========
+    function setupWeightButtons() {
+      const weightInput = document.getElementById('weight');
+      document.querySelectorAll('#log .weight-btn[data-weight]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#log .weight-btn[data-weight]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          const w = btn.dataset.weight;
+          if (w === 'custom') {
+            weightInput.style.display = 'block';
+            weightInput.value = '';
+            weightInput.focus();
+            selectedWeight = null;
+          } else {
+            weightInput.style.display = 'none';
+            weightInput.value = w;
+            selectedWeight = parseFloat(w);
+          }
+        });
+      });
+      document.querySelector('.weight-btn[data-weight="16"]').click();
+    }
+
+    // ========== FORM ==========
+    function setDefaultDate() {
+      document.getElementById('date').value = new Date().toISOString().slice(0, 10);
+    }
+
+    function setupForm() {
+      document.getElementById('entryForm').addEventListener('submit', e => {
+        e.preventDefault();
+        saveProfile();
+        readSessionFromForm();
+        const date = document.getElementById('date').value;
+        const exercise = document.getElementById('exercise').value;
+        const weight = parseFloat(document.getElementById('weight').value);
+        const sets = parseInt(document.getElementById('sets').value, 10);
+        const reps = parseInt(document.getElementById('reps').value, 10);
+        const notes = document.getElementById('notes').value.trim();
+
+        if (!exercise || isNaN(weight) || weight <= 0 || isNaN(sets) || isNaN(reps)) {
+          showToast('Please fill all required fields correctly', true);
+          return;
+        }
+
+        const entry = {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+          date, exercise, weight, sets, reps, notes,
+          volume: sets * reps * weight,
+          createdAt: new Date().toISOString()
+        };
+        entry.calories = estimateCalories(entry);
+
+        entries.push(entry);
+        saveEntries();
+        renderAll();
+        updateSessionCals();
+        showToast('Entry saved! ~' + entry.calories + ' kcal');
+        document.getElementById('entryForm').reset();
+        setDefaultDate();
+        applySessionToForm();
+        document.querySelector('.weight-btn[data-weight="16"]').click();
+        document.getElementById('notes').value = '';
+      });
+    }
+
+    function updateSessionCals() {
+      const today = new Date().toISOString().slice(0, 10);
+      const todayEntries = entries.filter(e => e.date === today);
+      const total = todayEntries.reduce((s, e) => s + (e.calories || estimateCalories(e)), 0);
+      const el = document.getElementById('sessionCals');
+      const val = document.getElementById('sessionCalsValue');
+      const timeLine = document.getElementById('sessionTimeLine');
+      if (todayEntries.length > 0) {
+        el.style.display = 'block';
+        val.textContent = total;
+        const s = getDaySession(today);
+        timeLine.textContent = (s.start && s.finish)
+          ? 'Session: ' + s.start + ' – ' + s.finish + ' · ' + s.durationMin + ' min' +
+            (s.timesSet ? '' : (s.backfilled
+              ? ' (times not set — counted as 54 minutes: two 26-minute sessions with a 2-minute gap)'
+              : ' (times not set — estimated from today’s first and last logged entries)'))
+          : 'No start/stop times set for today yet — add them above and they’ll be used in the Health Connect export.';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+
+    // ========== RENDER ==========
+    function renderAll() {
+      populateExerciseFilters();
+      populateWeightFilter();
+      renderHistory();
+      renderAnalysis();
+      updateDataInfo();
+      if (document.getElementById('graphs').classList.contains('active')) updateCharts();
+    }
+
+    // ========== LIVE ANALYSIS ==========
+    // Every figure below is computed from the same single `entries` store the
+    // Logbook totals and Graphs read — there is no separate Analysis list, so
+    // an entry can never be counted twice. renderAnalysis() runs from
+    // renderAll(), which fires on page load and after every save, delete,
+    // import, clear and profile change.
+    const KEY_LIFTS = ['Deadlift', 'Farmers Carry', 'Double Arm Row', 'Goblet Squats'];
+    // Squats, deadlifts and swings — the set behind the original "73 of 506"
+    // lower-body/hinge count (plus the two deadlift variants in the log form,
+    // which have no entries yet, so the starting figure is unchanged).
+    const LOWER_HINGE = new Set([
+      'Goblet Squats', 'Deadlift', 'Suitcase Deadlift', 'Romanian Deadlift', 'Single Leg RDL',
+      'Two-Handed Swings', 'Kettlebell Swing', 'One-Arm Swings', 'American Swings'
+    ]);
+
+    function fmtShortDate(iso) {
+      return new Date(iso + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function statHtml(value, label, cls) {
+      return '<div class="stat' + (cls ? ' ' + cls : '') + '"><div class="value">' + value + '</div><div class="label">' + label + '</div></div>';
+    }
+
+    function heaviestFor(name) {
+      let max = null;
+      entries.forEach(e => {
+        if (e.exercise === name && typeof e.weight === 'number' && (max === null || e.weight > max)) max = e.weight;
+      });
+      return max;
+    }
+
+    function renderAnalysis() {
+      const statsEl = document.getElementById('analysisStats');
+      if (!statsEl) return;
+
+      const trainingDays = new Set(entries.map(e => e.date)).size;
+      const totalSets = entries.reduce((s, e) => s + (e.sets || 0), 0);
+      const totalReps = entries.reduce((s, e) => s + (e.sets || 0) * (e.reps || 0), 0);
+      const totalVol = entries.reduce((s, e) => s + (e.volume || (e.weight || 0) * (e.sets || 0) * (e.reps || 0)), 0);
+      const totalCals = entries.reduce((s, e) => s + (e.calories || estimateCalories(e)), 0);
+      const dates = entries.map(e => e.date).filter(Boolean).sort();
+      const firstDate = dates[0];
+      const latestDate = dates[dates.length - 1];
+
+      document.getElementById('analysisTitle').textContent = firstDate
+        ? 'Your Analysis — ' + fmtShortDate(firstDate) + ' to ' + fmtShortDate(latestDate)
+        : 'Your Analysis';
+      document.getElementById('analysisIntro').textContent = entries.length
+        ? 'What your logbook says so far: ' + entries.length.toLocaleString() + ' entries across ' + trainingDays.toLocaleString() + ' training days.'
+        : 'No entries in your logbook yet — log a workout and these figures will appear here.';
+      document.getElementById('analysisLiveLine').textContent = latestDate
+        ? 'Live figures — worked out from the same logbook entries as the Logbook totals and Graphs, recalculated every time this page opens and after every entry you log. Latest entry included: ' + fmtShortDate(latestDate) + '.'
+        : 'Live figures — worked out from the same logbook entries as the Logbook totals and Graphs, recalculated every time this page opens and after every entry you log. No entries yet.';
+
+      statsEl.innerHTML =
+        statHtml(trainingDays.toLocaleString(), 'Training days') +
+        statHtml(entries.length.toLocaleString(), 'Entries') +
+        statHtml(totalSets.toLocaleString(), 'Total sets') +
+        statHtml(totalReps.toLocaleString(), 'Total reps') +
+        statHtml(Math.round(totalVol).toLocaleString(), 'Volume (kg)') +
+        statHtml(totalCals.toLocaleString(), 'Est. kcal (rough)', 'cals-stat');
+
+      document.getElementById('analysisLifts').innerHTML = KEY_LIFTS.map(name => {
+        const max = heaviestFor(name);
+        return statHtml(max === null ? '—' : max + ' kg', name + ' — heaviest');
+      }).join('');
+
+      const gobletMax = heaviestFor('Goblet Squats');
+      const hingeCount = entries.filter(e => LOWER_HINGE.has(e.exercise)).length;
+      const hingeShare = entries.length ? Math.round((hingeCount / entries.length) * 100) : 0;
+      document.getElementById('analysisFocus').innerHTML =
+        statHtml(gobletMax === null ? '—' : gobletMax + ' kg', 'Current Goblet Squat maximum') +
+        statHtml(entries.length ? hingeShare + '%' : '—', 'Lower-body &amp; hinge share — ' + hingeCount.toLocaleString() + ' of ' + entries.length.toLocaleString() + ' entries');
+    }
+
+    function populateExerciseFilters() {
+      const exercises = [...new Set(entries.map(e => e.exercise))].sort();
+      ['filterExercise', 'graphExercise'].forEach(id => {
+        const sel = document.getElementById(id);
+        const current = sel.value;
+        const isGraph = id === 'graphExercise';
+        sel.innerHTML = isGraph
+          ? '<option value="">All exercises (total volume)</option>'
+          : '<option value="">All exercises</option>';
+        exercises.forEach(ex => {
+          const opt = document.createElement('option');
+          opt.value = ex;
+          opt.textContent = ex;
+          sel.appendChild(opt);
+        });
+        if (current && exercises.includes(current)) sel.value = current;
+      });
+    }
+
+    function populateWeightFilter() {
+      const sel = document.getElementById('filterWeight');
+      const current = sel.value;
+      const weights = [...new Set(entries.map(e => e.weight))].sort((a, b) => a - b);
+      sel.innerHTML = '<option value="">All weights</option>';
+      weights.forEach(w => {
+        const opt = document.createElement('option');
+        opt.value = w;
+        opt.textContent = w + ' kg';
+        sel.appendChild(opt);
+      });
+      if (current && weights.map(String).includes(current)) sel.value = current;
+    }
+
+    function setupFilters() {
+      document.getElementById('filterExercise').addEventListener('change', renderHistory);
+      document.getElementById('filterWeight').addEventListener('change', renderHistory);
+      document.getElementById('graphExercise').addEventListener('change', updateCharts);
+      document.getElementById('graphMetric').addEventListener('change', updateCharts);
+    }
+
+    function getFilteredEntries() {
+      const ex = document.getElementById('filterExercise').value;
+      const w = document.getElementById('filterWeight').value;
+      return entries
+        .filter(e => (!ex || e.exercise === ex) && (!w || e.weight == w))
+        .sort((a, b) => b.date.localeCompare(a.date) || String(b.createdAt).localeCompare(String(a.createdAt)));
+    }
+
+    function renderHistory() {
+      const filtered = getFilteredEntries();
+      const tbody = document.getElementById('logTableBody');
+      const empty = document.getElementById('emptyHistory');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        empty.style.display = 'block';
+        document.getElementById('historyStats').innerHTML = '';
+        return;
+      }
+      empty.style.display = 'none';
+
+      const totalVol = filtered.reduce((s, e) => s + e.volume, 0);
+      const totalSets = filtered.reduce((s, e) => s + e.sets, 0);
+      const totalReps = filtered.reduce((s, e) => s + e.sets * e.reps, 0);
+      const totalCals = filtered.reduce((s, e) => s + (e.calories || estimateCalories(e)), 0);
+
+      document.getElementById('historyStats').innerHTML =
+        '<div class="stat"><div class="value">' + filtered.length + '</div><div class="label">Entries</div></div>' +
+        '<div class="stat"><div class="value">' + totalSets.toLocaleString() + '</div><div class="label">Total Sets</div></div>' +
+        '<div class="stat"><div class="value">' + totalReps.toLocaleString() + '</div><div class="label">Total Reps</div></div>' +
+        '<div class="stat"><div class="value">' + Math.round(totalVol).toLocaleString() + '</div><div class="label">Volume (kg)</div></div>' +
+        '<div class="stat cals-stat"><div class="value">' + totalCals.toLocaleString() + '</div><div class="label">Est. kcal</div></div>';
+
+      filtered.forEach(e => {
+        const cals = e.calories || estimateCalories(e);
+        const tr = document.createElement('tr');
+        const cells = [
+          ['Date', formatDate(e.date)],
+          ['Exercise', escapeHtml(e.exercise)],
+          ['Weight', e.weight + ' kg'],
+          ['Sets × Reps', e.sets + ' × ' + e.reps],
+          ['Volume', '<span class="volume">' + Math.round(e.volume).toLocaleString() + '</span>'],
+          ['kcal', '<span class="cals">' + cals + '</span>']
+        ];
+        cells.forEach(([label, html]) => {
+          const td = document.createElement('td');
+          td.setAttribute('data-label', label);
+          td.innerHTML = html;
+          tr.appendChild(td);
+        });
+        const notesTd = document.createElement('td');
+        notesTd.setAttribute('data-label', 'Notes');
+        notesTd.className = 'notes-cell';
+        notesTd.style.cssText = 'max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
+        notesTd.title = e.notes || '';
+        notesTd.textContent = e.notes || '—';
+        tr.appendChild(notesTd);
+        const actTd = document.createElement('td');
+        actTd.className = 'actions';
+        const del = document.createElement('button');
+        del.className = 'btn btn-danger btn-sm';
+        del.textContent = '✕';
+        del.title = 'Delete';
+        del.addEventListener('click', async () => {
+          const ok = await askConfirm('Delete this entry?',
+            formatDate(e.date) + ' — ' + e.exercise + ', ' + e.weight + ' kg, ' + e.sets + ' × ' + e.reps,
+            [{ label: 'Cancel', value: false }, { label: 'Delete', value: true, cls: 'btn-danger' }]);
+          if (ok) {
+            entries = entries.filter(x => x.id !== e.id);
+            saveEntries();
+            renderAll();
+            updateSessionCals();
+            showToast('Entry deleted');
+          }
+        });
+        actTd.appendChild(del);
+        tr.appendChild(actTd);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso + 'T00:00:00');
+      return d.toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // ========== CHARTS ==========
+    function updateCharts() {
+      if (typeof Chart === 'undefined') return;
+      updateProgressChart();
+      updateExerciseChart();
+    }
+
+    function updateProgressChart() {
+      const exercise = document.getElementById('graphExercise').value;
+      const metric = document.getElementById('graphMetric').value;
+
+      const byDate = {};
+      entries
+        .filter(e => !exercise || e.exercise === exercise)
+        .forEach(e => {
+          if (!byDate[e.date]) byDate[e.date] = { volume: 0, reps: 0, sets: 0, calories: 0 };
+          byDate[e.date].volume += e.volume;
+          byDate[e.date].reps += e.sets * e.reps;
+          byDate[e.date].sets += e.sets;
+          byDate[e.date].calories += (e.calories || estimateCalories(e));
+        });
+
+      const dates = Object.keys(byDate).sort();
+      const values = dates.map(d => byDate[d][metric]);
+
+      const labels = {
+        volume: 'Total Volume (kg)',
+        reps: 'Total Reps',
+        sets: 'Total Sets',
+        calories: 'Estimated Calories (kcal)'
+      };
+
+      const ctx = document.getElementById('progressChart').getContext('2d');
+      if (progressChart) progressChart.destroy();
+
+      const isCals = metric === 'calories';
+      progressChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: dates.map(d => formatDate(d)),
+          datasets: [{
+            label: labels[metric],
+            data: values,
+            borderColor: isCals ? '#f1c40f' : '#e67e22',
+            backgroundColor: isCals ? 'rgba(241, 196, 15, 0.15)' : 'rgba(230, 126, 34, 0.15)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 4,
+            pointBackgroundColor: isCals ? '#f1c40f' : '#e67e22'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#ecf0f1' } } },
+          scales: {
+            x: { ticks: { color: '#95a5a6', maxRotation: 45 }, grid: { color: 'rgba(44, 62, 80, 0.5)' } },
+            y: { beginAtZero: true, ticks: { color: '#95a5a6' }, grid: { color: 'rgba(44, 62, 80, 0.5)' } }
+          }
+        }
+      });
+    }
+
+    function updateExerciseChart() {
+      const byEx = {};
+      entries.forEach(e => { byEx[e.exercise] = (byEx[e.exercise] || 0) + e.volume; });
+      const sorted = Object.entries(byEx).sort((a, b) => b[1] - a[1]);
+
+      document.getElementById('exerciseChartWrap').style.height = Math.max(280, sorted.length * 24 + 30) + 'px';
+
+      const ctx = document.getElementById('exerciseChart').getContext('2d');
+      if (exerciseChart) exerciseChart.destroy();
+
+      exerciseChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: sorted.map(([ex]) => ex),
+          datasets: [{
+            label: 'Total Volume (kg)',
+            data: sorted.map(([, v]) => Math.round(v)),
+            backgroundColor: 'rgba(52, 152, 219, 0.7)',
+            borderColor: '#3498db',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: 'y',
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, ticks: { color: '#95a5a6' }, grid: { color: 'rgba(44, 62, 80, 0.5)' } },
+            y: { ticks: { color: '#ecf0f1' }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // ========== EXPORT / IMPORT ==========
+    function setupExportImport() {
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const data = {
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          profile: saveProfile(),
+          sessions,
+          entries
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kettlebell-logbook-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('JSON exported!');
+      });
+
+      document.getElementById('importFile').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          let imported = [];
+          let importedSessions = null;
+          if (Array.isArray(data)) {
+            imported = data;
+          } else if (data.entries && Array.isArray(data.entries)) {
+            imported = data.entries;
+            importedSessions = (data.sessions && typeof data.sessions === 'object' && !Array.isArray(data.sessions)) ? data.sessions : null;
+            if (data.profile) {
+              if (data.profile.age) document.getElementById('userAge').value = data.profile.age;
+              if (data.profile.height) document.getElementById('userHeight').value = data.profile.height;
+              if (data.profile.weight) document.getElementById('userWeight').value = data.profile.weight;
+              saveProfile();
+            }
+          } else {
+            throw new Error('Invalid format');
+          }
+          imported = imported.filter(x =>
+            x.date && x.exercise && typeof x.weight === 'number' &&
+            typeof x.sets === 'number' && typeof x.reps === 'number'
+          ).map(x => {
+            const entry = {
+              id: x.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7)),
+              date: x.date,
+              exercise: x.exercise,
+              weight: x.weight,
+              sets: x.sets,
+              reps: x.reps,
+              notes: x.notes || '',
+              volume: x.volume || (x.sets * x.reps * x.weight),
+              createdAt: x.createdAt || new Date().toISOString()
+            };
+            entry.calories = x.calories || estimateCalories(entry);
+            return entry;
+          });
+
+          if (imported.length === 0) {
+            showToast('No valid entries found in file', true);
+            return;
+          }
+
+          const mode = await askConfirm('Import logbook',
+            'Found ' + imported.length + ' entries.\n\nMerge adds them to your current logbook (duplicates by ID are skipped). Replace wipes your current logbook first.',
+            [{ label: 'Cancel', value: 'cancel' }, { label: 'Replace all', value: 'replace', cls: 'btn-danger' }, { label: 'Merge', value: 'merge', cls: 'btn-primary' }]);
+          if (mode === 'cancel') return;
+          if (mode === 'merge') {
+            const existingIds = new Set(entries.map(x => x.id));
+            imported.forEach(x => { if (!existingIds.has(x.id)) entries.push(x); });
+            if (importedSessions) Object.assign(sessions, importedSessions);
+          } else {
+            entries = imported;
+            if (importedSessions) sessions = importedSessions;
+          }
+          saveEntries();
+          saveSessions();
+          applySessionToForm();
+          renderAll();
+          updateSessionCals();
+          showToast('Imported ' + imported.length + ' entries');
+        } catch (err) {
+          showToast('Import failed: invalid JSON', true);
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('clearBtn').addEventListener('click', async () => {
+        const ok = await askConfirm('Clear all data?',
+          'Delete ALL entries permanently? This cannot be undone. Export a JSON backup first if you want to keep them.',
+          [{ label: 'Cancel', value: false }, { label: 'Delete everything', value: true, cls: 'btn-danger' }]);
+        if (ok) {
+          entries = [];
+          sessions = {};
+          saveEntries();
+          saveSessions();
+          applySessionToForm();
+          renderAll();
+          updateSessionCals();
+          showToast('All data cleared');
+        }
+      });
+    }
+
+    // ========== HEALTH CONNECT EXPORT ==========
+    function csvCell(v) {
+      const s = String(v == null ? '' : v);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function healthConnectRows() {
+      const dates = [...new Set(entries.map(e => e.date))].filter(Boolean).sort();
+      return dates.map(d => getDaySession(d));
+    }
+
+    function setupHealthExport() {
+      document.getElementById('healthExportBtn').addEventListener('click', () => {
+        const rows = healthConnectRows();
+        if (!rows.length) {
+          showToast('No entries to export yet', true);
+          return;
+        }
+        const header = ['Date', 'Start time', 'End time', 'Duration (min)', 'Activity',
+          'Calories (kcal)', 'Volume (kg)', 'Sets', 'Reps', 'Exercises'];
+        const lines = [header.join(',')].concat(rows.map(r => [
+          r.date, r.start, r.finish, (r.durationMin == null ? '' : r.durationMin), 'Strength training',
+          r.calories, Math.round(r.volume), r.sets, r.reps, r.exercises
+        ].map(csvCell).join(',')));
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'health-connect-kettlebell-' + new Date().toISOString().slice(0, 10) + '.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Health Connect CSV exported — ' + rows.length + ' sessions');
+      });
+    }
+
+    function renderHealthPreview() {
+      const info = document.getElementById('healthInfo');
+      const preview = document.getElementById('healthPreview');
+      if (!info || !preview) return;
+      const rows = healthConnectRows();
+      if (!rows.length) {
+        info.textContent = 'No training days in your logbook yet.';
+        preview.innerHTML = '';
+        return;
+      }
+      const withTimes = rows.filter(r => r.timesSet).length;
+      const backfilled = rows.filter(r => r.backfilled).length;
+      info.textContent = rows.length + ' training day' + (rows.length === 1 ? '' : 's') + ' will be exported' +
+        (withTimes ? ' · ' + withTimes + ' with start/stop times you set' : '') +
+        (backfilled ? ' · ' + backfilled + ' counted as 54 minutes (before 7 Dec 2026)' : '') +
+        ' · most recent sessions:';
+      const recent = rows.slice(-8).reverse();
+      preview.innerHTML = '';
+      recent.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'small';
+        div.style.cssText = 'padding:0.45rem 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;';
+        const left = document.createElement('span');
+        left.textContent = fmtShortDate(r.date) + (r.start && r.finish ? ' · ' + r.start + ' – ' + r.finish : ' · no times set');
+        const right = document.createElement('span');
+        right.className = 'muted';
+        right.textContent = (r.durationMin == null ? '' : r.durationMin + ' min · ') + r.calories + ' kcal · ' + Math.round(r.volume).toLocaleString() + ' kg';
+        div.appendChild(left);
+        div.appendChild(right);
+        preview.appendChild(div);
+      });
+    }
+
+    function updateDataInfo() {
+      const el = document.getElementById('dataInfo');
+      el.textContent = entries.length
+        ? entries.length + ' entr' + (entries.length === 1 ? 'y' : 'ies') + ' stored • Last updated: ' + new Date().toLocaleString()
+        : 'No data stored yet.';
+      renderHealthPreview();
+    }
+
+    function showToast(msg, isError) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast show' + (isError ? ' error' : '');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ========== REST TIMER ==========
+    let timerTotal = 60, timerLeft = 60, timerId = null, audioCtx = null;
+
+    function timerFmt(s) {
+      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    function renderTimer() {
+      const disp = document.getElementById('timerDisplay');
+      disp.textContent = timerFmt(Math.max(0, Math.ceil(timerLeft)));
+      disp.classList.toggle('done', timerLeft <= 0 && timerTotal > 0);
+      document.getElementById('timerBarFill').style.width =
+        (timerTotal > 0 ? ((timerTotal - timerLeft) / timerTotal) * 100 : 0) + '%';
+      document.getElementById('timerStartBtn').textContent = timerId ? 'Pause' : (timerLeft < timerTotal && timerLeft > 0 ? 'Resume' : 'Start');
+    }
+
+    function timerBeep() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        [0, 0.25, 0.5].forEach(off => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.25, audioCtx.currentTime + off);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + off + 0.2);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + off);
+          osc.stop(audioCtx.currentTime + off + 0.22);
+        });
+      } catch (err) {}
+      if (navigator.vibrate) { try { navigator.vibrate([150, 80, 150]); } catch (err) {} }
+    }
+
+    function stopTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+    }
+
+    function setupTimer() {
+      document.querySelectorAll('.timer-presets .weight-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.timer-presets .weight-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          stopTimer();
+          timerTotal = timerLeft = parseInt(btn.dataset.secs, 10);
+          renderTimer();
+        });
+      });
+      document.getElementById('timerStartBtn').addEventListener('click', () => {
+        if (timerId) {
+          stopTimer();
+          renderTimer();
+          return;
+        }
+        if (timerLeft <= 0) timerLeft = timerTotal;
+        // Create/resume the AudioContext on this tap so the finish beep can play.
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (err) {}
+        const endAt = Date.now() + timerLeft * 1000;
+        timerId = setInterval(() => {
+          timerLeft = (endAt - Date.now()) / 1000;
+          if (timerLeft <= 0) {
+            timerLeft = 0;
+            stopTimer();
+            renderTimer();
+            timerBeep();
+            showToast('Rest over — next set!');
+            return;
+          }
+          renderTimer();
+        }, 200);
+        renderTimer();
+      });
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        stopTimer();
+        timerLeft = timerTotal;
+        renderTimer();
+      });
+      renderTimer();
+    }
+
+    // ========== EXERCISE LIBRARY ==========
+    function logThis(name) {
+      showView('tracker');
+      activateTab('log');
+      const sel = document.getElementById('exercise');
+      let found = false;
+      for (const opt of sel.options) { if (opt.value === name) { found = true; break; } }
+      if (!found) {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        document.getElementById('logOnlyGroup').appendChild(opt);
+      }
+      sel.value = name;
+      document.getElementById('entryForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(name + ' selected — pick your weight and log it');
+    }
+
+    function renderLibrary() {
+      const grid = document.getElementById('libGrid');
+      const catSel = document.getElementById('libCategory');
+      const cats = [...new Set(LIBRARY.map(x => x.cat))].sort();
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c;
+        catSel.appendChild(opt);
+      });
+
+      function draw() {
+        const q = document.getElementById('libSearch').value.trim().toLowerCase();
+        const cat = catSel.value;
+        const list = LIBRARY.filter(x =>
+          (!cat || x.cat === cat) &&
+          (!q || x.name.toLowerCase().includes(q) || x.muscles.toLowerCase().includes(q))
+        );
+        grid.innerHTML = '';
+        list.forEach(x => {
+          const card = document.createElement('div');
+          card.className = 'lib-card';
+          const statsHtml = x.n > 0
+            ? '<div class="lib-stats">In your log: <strong>' + x.n + '×</strong> logged • heaviest <strong>' + x.max + ' kg</strong> • last ' + new Date(x.last + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) + '</div>'
+            : '<div class="lib-stats">Not in your log yet — new, ready to log from today.</div>';
+          card.innerHTML =
+            '<h3></h3><div class="lib-cat"></div><p class="how"></p>' +
+            '<div class="lib-meta"><strong>Muscles:</strong> <span class="muscles"></span></div>' +
+            '<div class="lib-meta"><strong>Sensible start:</strong> <span class="start"></span></div>' +
+            statsHtml;
+          card.querySelector('h3').textContent = x.name;
+          card.querySelector('.lib-cat').textContent = x.cat;
+          card.querySelector('.how').textContent = x.how;
+          card.querySelector('.muscles').textContent = x.muscles;
+          card.querySelector('.start').textContent = x.start;
+          const btn = document.createElement('button');
+          btn.className = 'btn btn-primary btn-sm';
+          btn.textContent = 'Log this';
+          btn.addEventListener('click', () => logThis(x.name));
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+        document.getElementById('libCount').textContent = 'Showing ' + list.length + ' of ' + LIBRARY.length + ' exercises';
+        document.getElementById('libEmpty').style.display = list.length ? 'none' : 'block';
+      }
+
+      document.getElementById('libSearch').addEventListener('input', draw);
+      catSel.addEventListener('change', draw);
+      draw();
+    }
+
+    function setupPlanButtons() {
+      document.querySelectorAll('[data-logthis]').forEach(btn => {
+        btn.addEventListener('click', () => logThis(btn.dataset.logthis));
+      });
+    }
+
+    // ========== INIT ==========
+    function init() {
+      loadEntries();
+      loadSessions();
+      loadProfile();
+      setDefaultDate();
+      applySessionToForm();
+      setupNav();
+      setupTabs();
+      setupWeightButtons();
+      setupForm();
+      setupSessionTimes();
+      setupFilters();
+      setupExportImport();
+      setupHealthExport();
+      setupProfile();
+      setupTimer();
+      renderLibrary();
+      setupPlanButtons();
+      renderAll();
+      updateSessionCals();
+    }
+
+    init();
+    </script>
+  </body>
+</html>
